@@ -1,0 +1,252 @@
+{
+  "id": "default",
+  "displayName": "Default",
+  "controlLayout": "standard",
+  "backgroundColor": "#000000",
+  "overlayColor": "rgba(0, 0, 0, 190)",
+  "primaryColor": "#e6e6e6",
+  "secondaryColor": "#cccccc",
+  "sliderTrackColor": "rgba(255, 255, 255, 0.51)",
+  "fontFamily": "",
+  "borderRadius": 18,
+
+  "root": {
+    "type": "container",
+    "direction": "column",
+    "children": [
+      {
+        "type": "container",
+        "direction": "row",
+        "margins": {
+          "left": 25,
+          "top": 20,
+          "right": 25,
+          "bottom": 40
+        },
+        "style": {
+          "background": "qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(0,0,0,180), stop:1 rgba(0,0,0,0))"
+        },
+        "children": [
+          {
+            "type": "container",
+            "direction": "column",
+            "children": [
+              {
+                "type": "button",
+                "role": "backButton",
+                "icon": "back.svg",
+                "size": 36,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              },
+              {
+                "type": "label",
+                "role": "titleLabel",
+                "text": "File Title",
+                "style": {
+                  "color": "rgba(255, 255, 255, 0.51)",
+                  "fontSize": 36,
+                  "fontWeight": "bold"
+                }
+              }
+            ]
+          },
+          {
+            "type": "spacer",
+            "mode": "stretch"
+          }
+        ]
+      },
+
+      {
+        "type": "spacer",
+        "mode": "stretch"
+      },
+
+      {
+        "type": "container",
+        "direction": "column",
+        "spacing": 8,
+        "margins": {
+          "left": 25,
+          "top": 40,
+          "right": 25,
+          "bottom": 15
+        },
+        "style": {
+          "background": "qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(0,0,0,0), stop:1 rgba(0,0,0,190))"
+        },
+        "children": [
+          {
+            "type": "container",
+            "direction": "row",
+            "spacing": 8,
+            "children": [
+              {
+                "type": "label",
+                "role": "currentTime",
+                "text": "0:00:00",
+                "style": {
+                  "color": "#cccccc",
+                  "fontSize": 12
+                }
+              },
+              {
+                "type": "slider",
+                "role": "progressSlider",
+                "max": 1000,
+                "style": {
+                  "height": 4,
+                  "borderRadius": 2,
+                  "color": "#e6e6e6",
+                  "trackColor": "rgba(255, 255, 255, 0.51)"
+                }
+              },
+              {
+                "type": "label",
+                "role": "totalTime",
+                "text": "0:00:00",
+                "style": {
+                  "color": "#cccccc",
+                  "fontSize": 12
+                }
+              }
+            ]
+          },
+
+          {
+            "type": "container",
+            "direction": "row",
+            "spacing": 8,
+            "children": [
+              {
+                "type": "spacer",
+                "mode": "space",
+                "size": 52
+              },
+              {
+                "type": "button",
+                "role": "previous",
+                "icon": "skip-back.svg",
+                "size": 36,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              },
+              {
+                "type": "button",
+                "role": "playPause",
+                "icon": "pause.svg",
+                "size": 36,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              },
+              {
+                "type": "button",
+                "role": "next",
+                "icon": "skip-forward.svg",
+                "size": 36,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              },
+              {
+                "type": "spacer",
+                "mode": "space",
+                "size": 15
+              },
+              {
+                "type": "button",
+                "role": "volumeIcon",
+                "icon": "volume.svg",
+                "size": 36,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              },
+              {
+                "type": "slider",
+                "role": "volumeSlider",
+                "max": 400,
+                "width": 100,
+                "style": {
+                  "height": 4,
+                  "borderRadius": 2,
+                  "color": "#ffffff",
+                  "trackColor": "#444444"
+                }
+              },
+              {
+                "type": "spacer",
+                "mode": "stretch"
+              },
+              {
+                "type": "button",
+                "role": "subtitleTrack",
+                "icon": "subtitles.svg",
+                "size": 36,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              },
+              {
+                "type": "button",
+                "role": "audioTrack",
+                "icon": "audio.svg",
+                "size": 36,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              },
+              {
+                "type": "button",
+                "role": "loop",
+                "icon": "loop.svg",
+                "size": 36,
+                "checkable": true,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              },
+              {
+                "type": "button",
+                "role": "aspectRatio",
+                "icon": "aspect-ratio.svg",
+                "size": 36,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              },
+              {
+                "type": "spacer",
+                "mode": "space",
+                "size": 16
+              },
+              {
+                "type": "button",
+                "role": "fullscreen",
+                "icon": "fullscreen.svg",
+                "size": 36,
+                "style": {
+                  "hoverBackground": "rgba(255,255,255,20)",
+                  "borderRadius": 18
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,8 @@
 #include "ui/screens/PlaylistDetailScreen.h"
+<<<<<<< HEAD
+=======
+#include "ui/MediaFileDialogFilter.h"
+>>>>>>> private/main
 #include "ui/widgets/PlaylistItemWidget.h"
 #include "core/playlist/PlaylistManager.h"
 #include "ui/dialogs/CreatePlaylistDialog.h"
@@ -74,6 +78,11 @@ namespace SumPlayer
 
         QScrollArea* scrollArea = new QScrollArea(this);
         scrollArea->setWidgetResizable(true);
+<<<<<<< HEAD
+=======
+        scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+>>>>>>> private/main
         scrollArea->setStyleSheet("background: transparent; border: none;");
 
         QWidget* gridContainer = new QWidget();
@@ -116,7 +125,11 @@ namespace SumPlayer
 
         m_emptyLabel->setVisible(pl->getSize() == 0);
 
+<<<<<<< HEAD
         const int columns = 4;
+=======
+        const int columns = qMax(1, (width() - 100 + 20) / (360 + 20));
+>>>>>>> private/main
         for (int i = 0; i < pl->getSize(); i++)
         {
             const PlaylistItem* item = pl->getItem(i);
@@ -149,6 +162,29 @@ namespace SumPlayer
         }
     }
 
+<<<<<<< HEAD
+=======
+    void PlaylistDetailScreen::reflowItems()
+    {
+        if (!m_itemsGrid) return;
+        QList<QWidget*> cards;
+        while (QLayoutItem* item = m_itemsGrid->takeAt(0))
+        {
+            if (item->widget()) cards.append(item->widget());
+            delete item;
+        }
+        const int columns = qMax(1, (width() - 100 + 20) / (360 + 20));
+        for (int i = 0; i < cards.size(); ++i)
+            m_itemsGrid->addWidget(cards[i], i / columns, i % columns);
+    }
+
+    void PlaylistDetailScreen::resizeEvent(QResizeEvent* event)
+    {
+        QWidget::resizeEvent(event);
+        reflowItems();
+    }
+
+>>>>>>> private/main
     void PlaylistDetailScreen::onAddFileClicked()
     {
         Playlist* pl = m_playlistManager->getPlaylist(m_currentPlaylistIndex);
@@ -158,7 +194,11 @@ namespace SumPlayer
             this,
             "Add Files to Playlist",
             QString(),
+<<<<<<< HEAD
             "Media Files (*.mp4 *.mkv *.avi *.mov *.mp3 *.flac *.wav);;All Files (*.*)"
+=======
+            mediaFileDialogFilter()
+>>>>>>> private/main
         );
 
         if (files.isEmpty()) return;
@@ -169,6 +209,10 @@ namespace SumPlayer
         }
 
         refreshItems();
+<<<<<<< HEAD
+=======
+        emit playlistsChanged();
+>>>>>>> private/main
     }
 
     void PlaylistDetailScreen::onItemRenameRequested(int itemIndex)
@@ -187,8 +231,16 @@ namespace SumPlayer
                 if (!name.isEmpty())
                 {
                     pl->renameItem(itemIndex, name.toStdString());
+<<<<<<< HEAD
                     QTimer::singleShot(0, this, [this]() { refreshItems(); });
                 }
+=======
+                    emit playlistsChanged();
+                    QTimer::singleShot(0, this, [this]() { refreshItems(); });
+                }
+
+                afterRename = name;
+>>>>>>> private/main
             }
         }
 
@@ -197,6 +249,13 @@ namespace SumPlayer
         Playlist* pl = m_playlistManager->getPlaylist(m_currentPlaylistIndex);
         if (!pl) return;
         pl->removeItem(itemIndex);
+<<<<<<< HEAD
         QTimer::singleShot(0, this, [this]() { refreshItems(); });
     }
 }
+=======
+        emit playlistsChanged();
+        QTimer::singleShot(0, this, [this]() { refreshItems(); });
+    }
+}
+>>>>>>> private/main

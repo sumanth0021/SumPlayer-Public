@@ -20,6 +20,10 @@ AudioOutput::AudioOutput(QObject* parent)
     , m_hasPending(false)
     , m_firstFrameFed(false)
     , m_firstPts(0.0)
+<<<<<<< HEAD
+=======
+    , m_clockBaseProcessedUSecs(0)
+>>>>>>> private/main
     , m_paused(false)
     , m_volume(1.0f)
 {
@@ -47,6 +51,10 @@ bool AudioOutput::start(int sampleRate, int channels,
     m_hasPending     = false;
     m_firstFrameFed  = false;
     m_firstPts       = 0.0;
+<<<<<<< HEAD
+=======
+    m_clockBaseProcessedUSecs = 0;
+>>>>>>> private/main
 
     QAudioFormat format;
     format.setSampleRate(sampleRate);
@@ -82,9 +90,16 @@ void AudioOutput::pause()
     if(m_paused || !m_audioSink) return;
 
 
+<<<<<<< HEAD
     if(m_avSync){
         double frozenAt = m_avSync->getAudioClock();
         m_firstPts = frozenAt;
+=======
+    if(m_avSync && m_firstFrameFed){
+        double frozenAt = m_avSync->getAudioClock();
+        m_firstPts = frozenAt;
+        m_clockBaseProcessedUSecs = m_audioSink->processedUSecs();
+>>>>>>> private/main
     }
 
     m_audioSink->suspend();
@@ -98,9 +113,12 @@ void AudioOutput::resume()
 {
     if(!m_paused || !m_audioSink) return;
 
+<<<<<<< HEAD
     m_firstFeedTime = std::chrono::steady_clock::now();
     m_firstFrameFed = true;
 
+=======
+>>>>>>> private/main
     m_audioSink->resume();
     m_feedTimer->start(10);
 
@@ -132,6 +150,20 @@ void AudioOutput::resetAnchor(bool flushSink)
 {
     m_firstFrameFed = false;
     m_hasPending = false;
+<<<<<<< HEAD
+=======
+    if (m_audioSink)
+    {
+        if (flushSink)
+        {
+            // Drop samples queued before the seek, then restart the same
+            // output sink so its clock follows audio from the new position.
+            m_audioSink->reset();
+            m_audioDevice = m_audioSink->start();
+        }
+        m_clockBaseProcessedUSecs = m_audioSink->processedUSecs();
+    }
+>>>>>>> private/main
 }
 
 
@@ -182,8 +214,11 @@ void AudioOutput::feedDevice()
             qint64 remaining   = (qint64)m_pendingFrame.data.size() - (qint64)m_pendingOffset;
             qint64 toWrite     = std::min(bytesFree, remaining);
 
+<<<<<<< HEAD
             applyVolume(ptr, (int)toWrite);
 
+=======
+>>>>>>> private/main
             qint64 written = m_audioDevice->write(
                 reinterpret_cast<const char*>(ptr), toWrite);
 
@@ -204,18 +239,33 @@ void AudioOutput::feedDevice()
         if (!m_audioQueue->tryPop(frame))
             break;
 
+<<<<<<< HEAD
         if (!m_firstFrameFed)
         {
             // First fed frame becomes the clock anchor; video follows this.
             m_firstPts      = frame.pts;
             m_firstFeedTime = std::chrono::steady_clock::now();
+=======
+        // Process each sample once, before any partial device writes. This
+        // keeps volume adjustment aligned even when Qt accepts odd byte counts.
+        applyVolume(frame.data.data(), (int)frame.data.size());
+
+        if (!m_firstFrameFed)
+        {
+            // First fed frame becomes the clock anchor; video follows this.
+            m_firstPts = frame.pts;
+            m_clockBaseProcessedUSecs = m_audioSink->processedUSecs();
+>>>>>>> private/main
             m_firstFrameFed = true;
         }
 
         qint64 toWrite = std::min<qint64>(bytesFree, (qint64)frame.data.size());
 
+<<<<<<< HEAD
         applyVolume(frame.data.data(), (int)toWrite);
 
+=======
+>>>>>>> private/main
         qint64 written = m_audioDevice->write(
             reinterpret_cast<const char*>(frame.data.data()), toWrite);
 
@@ -235,12 +285,21 @@ void AudioOutput::feedDevice()
 
 void AudioOutput::updateClock()
 {
+<<<<<<< HEAD
     if (!m_avSync || !m_firstFrameFed) return;
 
     std::chrono::duration<double> elapsed =
         std::chrono::steady_clock::now() - m_firstFeedTime;
 
     double clock = m_firstPts + elapsed.count();
+=======
+    if (!m_avSync || !m_firstFrameFed || !m_audioSink) return;
+
+    const qint64 processedUSecs = m_audioSink->processedUSecs();
+    const qint64 elapsedUSecs = std::max<qint64>(
+        0, processedUSecs - m_clockBaseProcessedUSecs);
+    const double clock = m_firstPts + elapsedUSecs / 1000000.0;
+>>>>>>> private/main
     m_avSync->setAudioClock(clock);
 }
 

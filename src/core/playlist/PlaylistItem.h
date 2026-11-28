@@ -10,6 +10,7 @@ struct PlaylistItem
     std::string thumbnailPath;
 };
 
+<<<<<<< HEAD
 struct AudioTrackInfo
 {
     int streamIndex;
@@ -18,3 +19,6 @@ struct AudioTrackInfo
 };
 
 }
+=======
+}
+>>>>>>> private/main

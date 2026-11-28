@@ -1,0 +1,290 @@
+{
+  "id": "retro90s",
+  "displayName": "Retro 90s",
+  "controlLayout": "standard",
+  "backgroundColor": "#3a3a3a",
+  "overlayColor": "rgba(0, 0, 0, 0)",
+  "primaryColor": "#3cff5a",
+  "secondaryColor": "#2a9c3d",
+  "lcdBackground": "#0a1a0a",
+  "bevelLight": "#7a7a7a",
+  "bevelDark": "#1a1a1a",
+  "buttonBackground": "#4a4a4a",
+  "fontFamily": "'Courier New', 'VT323', monospace",
+  "borderRadius": 2,
+
+  "root": {
+    "type": "container",
+    "direction": "column",
+    "children": [
+      {
+        "type": "container",
+        "direction": "row",
+        "spacing": 8,
+        "margins": { "left": 10, "top": 10, "right": 10, "bottom": 6 },
+        "style": { "background": "#3a3a3a" },
+        "children": [
+          {
+            "type": "button",
+            "role": "backButton",
+            "icon": "back.svg",
+            "size": 26,
+            "style": {
+              "background": "#4a4a4a",
+              "borderTopColor": "#7a7a7a",
+              "borderLeftColor": "#7a7a7a",
+              "borderBottomColor": "#1a1a1a",
+              "borderRightColor": "#1a1a1a",
+              "borderWidth": 2,
+              "borderRadius": 0
+            }
+          },
+          {
+            "type": "label",
+            "role": "titleLabel",
+            "text": "FILE TITLE",
+            "style": {
+              "color": "#3cff5a",
+              "fontSize": 14,
+              "fontWeight": "bold",
+              "letterSpacing": 1
+            }
+          },
+          { "type": "spacer", "mode": "stretch" }
+        ]
+      },
+
+      { "type": "spacer", "mode": "stretch" },
+
+      {
+        "type": "container",
+        "direction": "column",
+        "spacing": 6,
+        "margins": { "left": 10, "top": 0, "right": 10, "bottom": 10 },
+        "children": [
+          {
+            "type": "container",
+            "direction": "column",
+            "spacing": 4,
+            "style": {
+              "background": "#0a1a0a",
+              "borderTopColor": "#050d05",
+              "borderLeftColor": "#050d05",
+              "borderBottomColor": "#1f3a1f",
+              "borderRightColor": "#1f3a1f",
+              "borderWidth": 2,
+              "padding": 8
+            },
+            "children": [
+              {
+                "type": "container",
+                "direction": "row",
+                "spacing": 4,
+                "children": [
+                  {
+                    "type": "label",
+                    "role": "currentTime",
+                    "text": "00:00:00",
+                    "style": { "color": "#3cff5a", "fontSize": 15, "letterSpacing": 1 }
+                  },
+                  {
+                    "type": "label",
+                    "role": "timeSeparator",
+                    "text": "/",
+                    "style": { "color": "#3cff5a", "fontSize": 15 }
+                  },
+                  {
+                    "type": "label",
+                    "role": "totalTime",
+                    "text": "00:00:00",
+                    "style": { "color": "#3cff5a", "fontSize": 15, "letterSpacing": 1 }
+                  }
+                ]
+              },
+              {
+                "type": "slider",
+                "role": "progressSlider",
+                "max": 1000,
+                "style": {
+                  "height": 8,
+                  "borderRadius": 0,
+                  "color": "#3cff5a",
+                  "trackColor": "#123312"
+                }
+              }
+            ]
+          },
+
+          {
+            "type": "container",
+            "direction": "row",
+            "spacing": 5,
+            "children": [
+              {
+                "type": "button",
+                "role": "previous",
+                "icon": "skip-back.svg",
+                "size": 26,
+                "style": {
+                  "background": "#4a4a4a",
+                  "borderTopColor": "#7a7a7a",
+                  "borderLeftColor": "#7a7a7a",
+                  "borderBottomColor": "#1a1a1a",
+                  "borderRightColor": "#1a1a1a",
+                  "borderWidth": 2,
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "playPause",
+                "icon": "pause.svg",
+                "size": 26,
+                "style": {
+                  "background": "#4a4a4a",
+                  "borderTopColor": "#7a7a7a",
+                  "borderLeftColor": "#7a7a7a",
+                  "borderBottomColor": "#1a1a1a",
+                  "borderRightColor": "#1a1a1a",
+                  "borderWidth": 2,
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "next",
+                "icon": "skip-forward.svg",
+                "size": 26,
+                "style": {
+                  "background": "#4a4a4a",
+                  "borderTopColor": "#7a7a7a",
+                  "borderLeftColor": "#7a7a7a",
+                  "borderBottomColor": "#1a1a1a",
+                  "borderRightColor": "#1a1a1a",
+                  "borderWidth": 2,
+                  "borderRadius": 0
+                }
+              },
+              { "type": "spacer", "mode": "space", "size": 6 },
+              {
+                "type": "button",
+                "role": "volumeIcon",
+                "icon": "volume.svg",
+                "size": 26,
+                "style": {
+                  "background": "#4a4a4a",
+                  "borderTopColor": "#7a7a7a",
+                  "borderLeftColor": "#7a7a7a",
+                  "borderBottomColor": "#1a1a1a",
+                  "borderRightColor": "#1a1a1a",
+                  "borderWidth": 2,
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "slider",
+                "role": "volumeSlider",
+                "max": 400,
+                "width": 90,
+                "style": {
+                  "height": 10,
+                  "borderRadius": 0,
+                  "color": "#8a8a8a",
+                  "trackColor": "#1a1a1a",
+                  "trackBorderTopColor": "#0a0a0a",
+                  "trackBorderLeftColor": "#0a0a0a",
+                  "trackBorderBottomColor": "#5a5a5a",
+                  "trackBorderRightColor": "#5a5a5a"
+                }
+              },
+              { "type": "spacer", "mode": "stretch" },
+              {
+                "type": "button",
+                "role": "subtitleTrack",
+                "icon": "subtitles.svg",
+                "size": 26,
+                "style": {
+                  "background": "#4a4a4a",
+                  "borderTopColor": "#7a7a7a",
+                  "borderLeftColor": "#7a7a7a",
+                  "borderBottomColor": "#1a1a1a",
+                  "borderRightColor": "#1a1a1a",
+                  "borderWidth": 2,
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "audioTrack",
+                "icon": "audio.svg",
+                "size": 26,
+                "style": {
+                  "background": "#4a4a4a",
+                  "borderTopColor": "#7a7a7a",
+                  "borderLeftColor": "#7a7a7a",
+                  "borderBottomColor": "#1a1a1a",
+                  "borderRightColor": "#1a1a1a",
+                  "borderWidth": 2,
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "loop",
+                "icon": "loop.svg",
+                "size": 26,
+                "checkable": true,
+                "style": {
+                  "background": "#4a4a4a",
+                  "borderTopColor": "#7a7a7a",
+                  "borderLeftColor": "#7a7a7a",
+                  "borderBottomColor": "#1a1a1a",
+                  "borderRightColor": "#1a1a1a",
+                  "borderWidth": 2,
+                  "borderRadius": 0
+                },
+                "checkedStyle": {
+                  "background": "#3a3a3a",
+                  "borderTopColor": "#1a1a1a",
+                  "borderLeftColor": "#1a1a1a",
+                  "borderBottomColor": "#7a7a7a",
+                  "borderRightColor": "#7a7a7a"
+                }
+              },
+              {
+                "type": "button",
+                "role": "aspectRatio",
+                "icon": "aspect-ratio.svg",
+                "size": 26,
+                "style": {
+                  "background": "#4a4a4a",
+                  "borderTopColor": "#7a7a7a",
+                  "borderLeftColor": "#7a7a7a",
+                  "borderBottomColor": "#1a1a1a",
+                  "borderRightColor": "#1a1a1a",
+                  "borderWidth": 2,
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "fullscreen",
+                "icon": "fullscreen.svg",
+                "size": 26,
+                "style": {
+                  "background": "#4a4a4a",
+                  "borderTopColor": "#7a7a7a",
+                  "borderLeftColor": "#7a7a7a",
+                  "borderBottomColor": "#1a1a1a",
+                  "borderRightColor": "#1a1a1a",
+                  "borderWidth": 2,
+                  "borderRadius": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

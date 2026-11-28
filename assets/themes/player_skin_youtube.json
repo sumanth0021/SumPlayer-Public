@@ -1,0 +1,213 @@
+{
+  "id": "youtube",
+  "displayName": "YouTube style",
+  "controlLayout": "standard",
+  "backgroundColor": "#000000",
+  "overlayColor": "rgba(0, 0, 0, 0)",
+  "primaryColor": "#ffffff",
+  "secondaryColor": "rgba(255, 255, 255, 0.7)",
+  "accentColor": "#ff0000",
+  "progressWatchedColor": "#ff0000",
+  "progressBufferedColor": "rgba(255, 255, 255, 0.4)",
+  "progressUnplayedColor": "rgba(255, 255, 255, 0.2)",
+  "fontFamily": "'Roboto', Arial, sans-serif",
+  "borderRadius": 2,
+
+  "root": {
+    "type": "container",
+    "direction": "column",
+    "children": [
+      {
+        "type": "container",
+        "direction": "row",
+        "margins": { "left": 12, "top": 12, "right": 12, "bottom": 0 },
+        "style": { "background": "#000000" },
+        "children": [
+          { "type": "button", "role": "backButton", "icon": "back.svg", "size": 24 },
+          { "type": "spacer", "mode": "space", "size": 8 },
+          { "type": "label", "role": "titleLabel", "text": "File Title", "style": { "color": "#ffffff", "fontSize": 16, "fontWeight": "bold" } },
+          { "type": "spacer", "mode": "stretch" }
+        ]
+      },
+      { "type": "spacer", "mode": "stretch" },
+
+      {
+        "type": "container",
+        "direction": "column",
+        "spacing": 6,
+        "margins": { "left": 12, "top": 20, "right": 12, "bottom": 6 },
+        "style": {
+          "background": "qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(0,0,0,0), stop:1 rgba(0,0,0,155))"
+        },
+        "children": [
+          {
+            "type": "slider",
+            "role": "progressSlider",
+            "max": 1000,
+            "style": {
+              "height": 3,
+              "hoverHeight": 5,
+              "borderRadius": 1,
+              "color": "#ff0000",
+              "trackColor": "rgba(255, 255, 255, 0.2)",
+              "bufferedColor": "rgba(255, 255, 255, 0.4)",
+              "thumbColor": "#ff0000",
+              "thumbSize": 12,
+              "thumbVisibility": "hover"
+            }
+          },
+
+          {
+            "type": "container",
+            "direction": "row",
+            "spacing": 12,
+            "children": [
+              {
+                "type": "button",
+                "role": "previous",
+                "icon": "skip-back.svg",
+                "size": 24,
+                "style": { "hoverBackground": "transparent", "borderRadius": 0 }
+              },
+              {
+                "type": "button",
+                "role": "playPause",
+                "icon": "pause.svg",
+                "size": 24,
+                "style": {
+                  "iconColor": "#ffffff",
+                  "hoverBackground": "transparent",
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "next",
+                "icon": "skip-forward.svg",
+                "size": 24,
+                "style": { "hoverBackground": "transparent", "borderRadius": 0 }
+              },
+              {
+                "type": "button",
+                "role": "volumeIcon",
+                "icon": "volume.svg",
+                "size": 24,
+                "style": {
+                  "iconColor": "#ffffff",
+                  "hoverBackground": "transparent",
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "slider",
+                "role": "volumeSlider",
+                "max": 400,
+                "width": 52,
+                "style": {
+                  "height": 3,
+                  "borderRadius": 1,
+                  "color": "#ffffff",
+                  "trackColor": "rgba(255, 255, 255, 0.3)",
+                  "thumbColor": "#ffffff",
+                  "thumbSize": 10
+                }
+              },
+              {
+                "type": "container",
+                "direction": "row",
+                "spacing": 2,
+                "children": [
+                  {
+                    "type": "label",
+                    "role": "currentTime",
+                    "text": "0:00",
+                    "style": { "color": "#ffffff", "fontSize": 13 }
+                  },
+                  {
+                    "type": "label",
+                    "role": "timeSeparator",
+                    "text": "/",
+                    "style": { "color": "rgba(255,255,255,0.7)", "fontSize": 13 }
+                  },
+                  {
+                    "type": "label",
+                    "role": "totalTime",
+                    "text": "0:00",
+                    "style": { "color": "rgba(255,255,255,0.7)", "fontSize": 13 }
+                  }
+                ]
+              },
+              { "type": "spacer", "mode": "stretch" },
+              {
+                "type": "button",
+                "role": "subtitleTrack",
+                "icon": "subtitles.svg",
+                "size": 24,
+                "style": {
+                  "iconColor": "#ffffff",
+                  "hoverBackground": "transparent",
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "audioTrack",
+                "icon": "audio.svg",
+                "size": 24,
+                "style": {
+                  "hoverBackground": "transparent",
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "settingsGear",
+                "icon": "settings.svg",
+                "size": 24,
+                "style": {
+                  "iconColor": "#ffffff",
+                  "hoverBackground": "transparent",
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "miniplayer",
+                "icon": "miniplayer.svg",
+                "size": 24,
+                "style": {
+                  "iconColor": "#ffffff",
+                  "hoverBackground": "transparent",
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "theaterMode",
+                "icon": "theater.svg",
+                "size": 24,
+                "checkable": true,
+                "style": {
+                  "iconColor": "#ffffff",
+                  "hoverBackground": "transparent",
+                  "borderRadius": 0
+                }
+              },
+              {
+                "type": "button",
+                "role": "fullscreen",
+                "icon": "fullscreen.svg",
+                "size": 24,
+                "style": {
+                  "iconColor": "#ffffff",
+                  "hoverBackground": "transparent",
+                  "borderRadius": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

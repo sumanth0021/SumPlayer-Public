@@ -42,11 +42,20 @@ public:
 
     void requestClockReset(bool flushSink = false)
     {
+<<<<<<< HEAD
         m_seekPending.store(true);
+=======
+>>>>>>> private/main
         if (flushSink)
         {
             m_flushSinkPending.store(true);
         }
+<<<<<<< HEAD
+=======
+        // Publish the reset only after its flush option, so the audio thread
+        // cannot consume the reset in the gap and miss a requested flush.
+        m_seekPending.store(true);
+>>>>>>> private/main
     }
 
     

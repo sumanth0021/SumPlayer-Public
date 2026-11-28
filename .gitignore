@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Build output
 /build/
 *.obj
@@ -29,3 +30,17 @@ Thumbs.db
 # VS Code (optional -- keep if you want settings shared, remove entries you want tracked)
 .vscode/*
 !.vscode/tasks.json
+=======
+build/
+build_*/
+.vscode/
+
+*.exe
+*.obj
+*.pdb
+
+CMakeCache.txt
+CMakeFiles/
+third_party/
+
+>>>>>>> private/main

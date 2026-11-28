@@ -21,10 +21,20 @@ namespace SumPlayer
         void settingsRequested();
         void playlistsChanged();
 
+<<<<<<< HEAD
+=======
+    protected:
+        void resizeEvent(QResizeEvent* event) override;
+
+>>>>>>> private/main
     private:
         void onCreatePlaylistClicked();
         void onPlaylistRenameRequested(int index);
         void onPlaylistDeleteRequested(int index);
+<<<<<<< HEAD
+=======
+        void reflowPlaylists();
+>>>>>>> private/main
 
         PlaylistManager* m_playlistManager;
         QGridLayout* m_playlistGrid;

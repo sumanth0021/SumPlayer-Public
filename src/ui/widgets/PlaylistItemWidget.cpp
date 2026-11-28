@@ -1,12 +1,24 @@
 #include "ui/widgets/PlaylistItemWidget.h"
 #include "core/app/IconPath.h"
+<<<<<<< HEAD
+=======
+#include "ui/widgets/PlayerMenu.h"
+>>>>>>> private/main
 
 #include <QLabel>
 #include <QToolButton>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QMenu>
+<<<<<<< HEAD
 #include <QPixmap>
+=======
+#include <QMouseEvent>
+#include <QPixmap>
+#include <QPainter>
+#include <QPainterPath>
+#include <memory>
+>>>>>>> private/main
 
 namespace SumPlayer{
 
@@ -55,6 +67,7 @@ namespace SumPlayer{
                                         const QString& thumbnailPath,
                                         QWidget* parent)
         : QFrame(parent)
+<<<<<<< HEAD
     
 
     {
@@ -100,35 +113,121 @@ namespace SumPlayer{
         menuButton->setFixedSize(28, 28);
         menuButton->setStyleSheet(
             "QToolButton { background: transparent; border: none; border-radius: 14px; }"
+=======
+        , m_displayName(displayName)
+        , m_thumbnail(thumbnailPath)
+    
+
+    {
+        setStyleSheet("PlaylistItemWidget { background: transparent; border: none; }");
+        setCursor(Qt::PointingHandCursor);
+        setFixedSize(360, 236);
+
+        QToolButton* menuButton = new QToolButton(this);
+        menuButton->setText(QStringLiteral("\u2022\u2022\u2022"));
+        menuButton->setFixedSize(44, 30);
+        menuButton->move((width() - menuButton->width()) / 2, 204);
+        menuButton->setCursor(Qt::PointingHandCursor);
+        menuButton->setStyleSheet(
+            "QToolButton { color: #f2f2f2; font-size: 15px; letter-spacing: 2px; background: transparent; border: none; border-radius: 14px; }"
+>>>>>>> private/main
             "QToolButton:hover { background: rgba(255,255,255,20); }"
         );
 
         connect(menuButton , &QToolButton::clicked, this , &PlaylistItemWidget::showContextMenu);
 
+<<<<<<< HEAD
         infoLayout->addWidget(nameLabel);
         infoLayout->addStretch();
         infoLayout->addWidget(menuButton);
 
         layout->addWidget(thumb);
         layout->addWidget(infoBar);
+=======
+    }
+
+    void PlaylistItemWidget::paintEvent(QPaintEvent* event)
+    {
+        Q_UNUSED(event);
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+        const QRect cover(0, 0, width(), 202);
+        QPainterPath clip;
+        clip.addRoundedRect(QRectF(cover), 18, 18);
+        painter.save();
+        painter.setClipPath(clip);
+        painter.fillRect(cover, QColor("#191919"));
+        if (!m_thumbnail.isNull())
+        {
+            const QPixmap image = m_thumbnail.scaled(cover.size(),
+                Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+            const QPoint source((image.width() - cover.width()) / 2,
+                                (image.height() - cover.height()) / 2);
+            painter.drawPixmap(cover, image, QRect(source, cover.size()));
+        }
+        else
+        {
+            const QPixmap icon = QIcon(iconPath("file-video-camera.svg")).pixmap(40, 40);
+            painter.drawPixmap(QPoint((cover.width() - icon.width()) / 2, 65), icon);
+        }
+        QLinearGradient shade(0, 100, 0, cover.height());
+        shade.setColorAt(0, QColor(0, 0, 0, 0));
+        shade.setColorAt(1, QColor(0, 0, 0, 205));
+        painter.fillRect(cover, shade);
+        QFont titleFont = painter.font();
+        titleFont.setPixelSize(20);
+        titleFont.setWeight(QFont::DemiBold);
+        painter.setFont(titleFont);
+        painter.setPen(Qt::white);
+        painter.drawText(QRect(14, 158, cover.width() - 28, 30),
+            Qt::AlignLeft | Qt::AlignVCenter,
+            painter.fontMetrics().elidedText(m_displayName, Qt::ElideRight, cover.width() - 28));
+        painter.restore();
+>>>>>>> private/main
     }
 
     void PlaylistItemWidget::showContextMenu()
     {
+<<<<<<< HEAD
         QMenu menu(this);
         menu.setStyleSheet(kMenuStyle);
 
         QAction* renameAction = menu.addAction(QIcon(iconPath("edit.svg")), "Rename");
         QAction* deleteAction = menu.addAction(QIcon(iconPath("trash.svg")), "Delete");
         QAction* chosen = menu.exec(QCursor::pos());
+=======
+        std::unique_ptr<QMenu> menu(createPlaylistMenu(this));
+
+        QAction* renameAction = menu->addAction(QIcon(iconPath("edit.svg")), "Rename");
+        QAction* deleteAction = menu->addAction(QIcon(iconPath("trash.svg")), "Delete");
+        QAction* chosen = nullptr;
+        connect(menu.get(), &QMenu::triggered, menu.get(), [&chosen](QAction* action) { chosen = action; });
+        positionPlaylistMenu(*menu, qobject_cast<QWidget*>(sender()));
+>>>>>>> private/main
 
         if (chosen == renameAction) emit renameRequested();
         else if (chosen == deleteAction) emit deleteRequested();
     }
 
+<<<<<<< HEAD
     void PlaylistItemWidget::mouseDoubleClickEvent(QMouseEvent* event)
     {
         emit playRequested();
         QFrame::mouseDoubleClickEvent(event);
     }
 }
+=======
+    void PlaylistItemWidget::mouseReleaseEvent(QMouseEvent* event)
+    {
+        if (event->button() == Qt::LeftButton &&
+            QRect(0, 0, width(), 202).contains(event->position().toPoint()))
+        {
+            emit playRequested();
+            event->accept();
+            return;
+        }
+        QFrame::mouseReleaseEvent(event);
+    }
+}
+>>>>>>> private/main

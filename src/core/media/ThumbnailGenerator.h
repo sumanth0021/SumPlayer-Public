@@ -1,6 +1,9 @@
 #pragma once
 #include <string>
+<<<<<<< HEAD
 #include <QImage>
+=======
+>>>>>>> private/main
 
 namespace SumPlayer
 {

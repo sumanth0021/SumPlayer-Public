@@ -1,0 +1,87 @@
+{
+  "id": "prime_style",
+  "displayName": "Prime Style",
+  "controlLayout": "standard",
+  "backgroundColor": "#000000",
+  "overlayColor": "rgba(0, 0, 0, 130)",
+  "primaryColor": "#e6e6e6",
+  "secondaryColor": "#cccccc",
+  "accentColor": "#e0a13c",
+  "sliderTrackColor": "rgba(255, 255, 255, 90)",
+  "fontFamily": "Segoe UI",
+  "borderRadius": 4,
+  "root": {
+    "type": "container",
+    "direction": "column",
+    "children": [
+      {
+        "type": "container",
+        "direction": "row",
+        "margins": { "left": 16, "top": 16, "right": 16, "bottom": 0 },
+        "children": [
+          { "type": "button", "role": "backButton", "icon": "back.svg", "size": 26 },
+          { "type": "spacer", "mode": "space", "size": 10 },
+          {
+            "type": "label",
+            "role": "titleLabel",
+            "text": "File Title",
+            "style": { "color": "#e6e6e6", "fontSize": 18, "fontWeight": "bold" }
+          },
+          { "type": "spacer", "mode": "stretch" },
+          {
+            "type": "label",
+            "role": "ratingLabel",
+            "text": "RATING: 16",
+            "style": { "color": "#e6e6e6", "fontSize": 12, "fontWeight": "bold" }
+          }
+        ]
+      },
+      { "type": "spacer", "mode": "stretch" },
+      {
+        "type": "container",
+        "direction": "column",
+        "spacing": 10,
+        "margins": { "left": 16, "top": 0, "right": 16, "bottom": 16 },
+        "children": [
+          {
+            "type": "container",
+            "direction": "row",
+            "spacing": 8,
+            "children": [
+              { "type": "button", "role": "subtitleTrack", "icon": "subtitles.svg", "size": 26, "style": { "background": "rgba(255,255,255,38)", "hoverBackground": "rgba(255,255,255,55)", "borderRadius": 4 } },
+              { "type": "button", "role": "audioTrack", "icon": "audio.svg", "size": 26, "style": { "background": "rgba(255,255,255,38)", "hoverBackground": "rgba(255,255,255,55)", "borderRadius": 4 } },
+              { "type": "spacer", "mode": "stretch" },
+              { "type": "button", "role": "fullscreen", "icon": "fullscreen.svg", "size": 26, "style": { "background": "rgba(255,255,255,38)", "hoverBackground": "rgba(255,255,255,55)", "borderRadius": 4 } }
+            ]
+          },
+          {
+            "type": "container",
+            "direction": "row",
+            "spacing": 10,
+            "children": [
+              { "type": "button", "role": "previous", "icon": "skip-back.svg", "size": 26 },
+              { "type": "button", "role": "playPause", "icon": "play.svg", "size": 26, "style": { "background": "#e0a13c", "hoverBackground": "#e8ae52", "borderRadius": 4 } },
+              { "type": "button", "role": "next", "icon": "skip-forward.svg", "size": 26 },
+              { "type": "slider", "role": "progressSlider", "max": 1000, "style": { "height": 2, "borderRadius": 1, "color": "#e6e6e6", "trackColor": "rgba(255, 255, 255, 90)" } }
+            ]
+          },
+          {
+            "type": "container",
+            "direction": "row",
+            "spacing": 4,
+            "children": [
+              { "type": "label", "role": "currentTime", "text": "0:00", "style": { "color": "#cccccc", "fontSize": 12 } },
+              { "type": "label", "role": "timeSeparator", "text": "/", "style": { "color": "#cccccc", "fontSize": 12 } },
+              { "type": "label", "role": "totalTime", "text": "0:00", "style": { "color": "#cccccc", "fontSize": 12 } },
+              { "type": "spacer", "mode": "stretch" },
+              { "type": "button", "role": "volumeIcon", "icon": "volume.svg", "size": 26 },
+              { "type": "slider", "role": "volumeSlider", "max": 400, "width": 90, "style": { "height": 2, "borderRadius": 1, "color": "#e0a13c", "trackColor": "rgba(255, 255, 255, 90)" } },
+              { "type": "button", "role": "loop", "icon": "loop.svg", "size": 26, "checkable": true },
+              { "type": "button", "role": "aspectRatio", "icon": "aspect-ratio.svg", "size": 26 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

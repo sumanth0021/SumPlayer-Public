@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-music"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+=======
+<svg opacity="0.86" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#CAC7C7" d="M16.19 2H7.81C4.17 2 2 4.17 2 7.81v8.37C2 19.83 4.17 22 7.81 22h8.37C19.82 22 22 19.83 22 16.19V7.81C22 4.17 19.83 2 16.19 2Zm.93 7.8c0 .61-.26 1.15-.7 1.47-.28.2-.62.31-.98.31-.21 0-.42-.04-.64-.11l-2.29-.76-.33-.02v4.56a2.8 2.8 0 1 1-1.46-2.45V8.02c0-.61.26-1.15.7-1.47.45-.32 1.04-.4 1.62-.2l2.29.76c.86.29 1.51 1.19 1.51 2.09v.6Z"/></svg>
+>>>>>>> private/main

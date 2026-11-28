@@ -19,9 +19,21 @@ namespace SumPlayer{
             void deleteRequested();
 
         protected:
+<<<<<<< HEAD
             void mouseDoubleClickEvent(QMouseEvent* event) override;
 
         private:
             void showContextMenu();
     };
 }
+=======
+            void mouseReleaseEvent(QMouseEvent* event) override;
+            void paintEvent(QPaintEvent* event) override;
+
+        private:
+            void showContextMenu();
+            QString m_displayName;
+            QPixmap m_thumbnail;
+    };
+}
+>>>>>>> private/main

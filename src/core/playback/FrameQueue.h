@@ -17,6 +17,11 @@ struct VideoFrame
     int                  height;
     int                  linesize;
     double               pts;
+<<<<<<< HEAD
+=======
+    double               displayAspectRatio = 0.0;
+    double               displayRotationDegrees = 0.0;
+>>>>>>> private/main
 };
 
 struct AudioFrame
@@ -49,6 +54,25 @@ public:
         return true;
     }
 
+<<<<<<< HEAD
+=======
+    // Video is real-time data: if rendering falls behind, keep the newest
+    // frames and let the decoder continue demuxing audio instead of blocking.
+    bool pushLatest(T frame)
+    {
+        std::lock_guard<std::mutex> lock(m_mutex);
+        if (m_stopped || m_interrupted.load()) return false;
+        if ((int)m_queue.size() >= m_maxSize)
+        {
+            m_queue.pop();
+            m_condNotFull.notify_one();
+        }
+        m_queue.push(std::move(frame));
+        m_condNotEmpty.notify_one();
+        return true;
+    }
+
+>>>>>>> private/main
     bool pop(T& frame)
     {
         std::unique_lock<std::mutex> lock(m_mutex);
@@ -80,6 +104,18 @@ public:
         return true;
     }
 
+<<<<<<< HEAD
+=======
+    template<typename Visitor>
+    bool inspectFront(Visitor&& visitor) const
+    {
+        std::lock_guard<std::mutex> lock(m_mutex);
+        if (m_queue.empty()) return false;
+        visitor(m_queue.front());
+        return true;
+    }
+
+>>>>>>> private/main
     void stop()
     {
         std::lock_guard<std::mutex> lock(m_mutex);

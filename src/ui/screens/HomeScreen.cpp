@@ -69,6 +69,11 @@ namespace SumPlayer
 
         QScrollArea* scrollArea = new QScrollArea(this);
         scrollArea->setWidgetResizable(true);
+<<<<<<< HEAD
+=======
+        scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+>>>>>>> private/main
         scrollArea->setStyleSheet("background: transparent; border: none;");
 
         // The cards live in a plain grid inside the scroll area, easy to rebuild when things change.
@@ -106,7 +111,11 @@ namespace SumPlayer
             delete child;
         }
 
+<<<<<<< HEAD
         const int columns = 4;
+=======
+        const int columns = qMax(1, (width() - 100 + 20) / (294 + 20));
+>>>>>>> private/main
 
         for (int i = 0; i < m_playlistManager->getCount(); i++)
         {
@@ -145,10 +154,36 @@ namespace SumPlayer
 
             m_playlistGrid->addWidget(card, i / columns, i % columns);
 
+<<<<<<< HEAD
             emit playlistsChanged();
         }
     }
 
+=======
+        }
+    }
+
+    void HomeScreen::reflowPlaylists()
+    {
+        if (!m_playlistGrid) return;
+        QList<QWidget*> cards;
+        while (QLayoutItem* item = m_playlistGrid->takeAt(0))
+        {
+            if (item->widget()) cards.append(item->widget());
+            delete item;
+        }
+        const int columns = qMax(1, (width() - 100 + 20) / (294 + 20));
+        for (int i = 0; i < cards.size(); ++i)
+            m_playlistGrid->addWidget(cards[i], i / columns, i % columns);
+    }
+
+    void HomeScreen::resizeEvent(QResizeEvent* event)
+    {
+        QWidget::resizeEvent(event);
+        reflowPlaylists();
+    }
+
+>>>>>>> private/main
     void HomeScreen::onCreatePlaylistClicked()
     {
         CreatePlaylistDialog dialog("New Playlist", "", this);
@@ -159,6 +194,10 @@ namespace SumPlayer
             {
                 m_playlistManager->createPlaylist(name.toStdString());
                 refreshPlaylists();
+<<<<<<< HEAD
+=======
+                emit playlistsChanged();
+>>>>>>> private/main
             }
         }
     }
@@ -176,6 +215,10 @@ namespace SumPlayer
             if (!name.isEmpty())
             {
                 pl->setName(name.toStdString());
+<<<<<<< HEAD
+=======
+                emit playlistsChanged();
+>>>>>>> private/main
                 // Let the menu/dialog finish its moment before we rebuild the whole grid.
                 QTimer::singleShot(0, this, [this]() { refreshPlaylists();});
             }
@@ -185,6 +228,10 @@ namespace SumPlayer
     void HomeScreen::onPlaylistDeleteRequested(int index)
     {
         m_playlistManager->removePlaylist(index);
+<<<<<<< HEAD
+=======
+        emit playlistsChanged();
+>>>>>>> private/main
         // Same tiny delay as rename, so Qt is not holding a widget while we delete it.
         QTimer::singleShot(0, this, [this]() { refreshPlaylists();});
     }
