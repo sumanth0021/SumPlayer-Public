@@ -3,15 +3,11 @@
 #include <ass/ass.h>
 
 #include <algorithm>
-<<<<<<< HEAD
-#include <chrono>
-=======
 #include <cerrno>
 #include <cctype>
 #include <climits>
 #include <chrono>
 #include <cmath>
->>>>>>> private/main
 #include <cstring>
 #include <fstream>
 #include <iostream>
@@ -25,10 +21,7 @@ extern "C"
     #include <libavutil/avutil.h>
     #include <libavutil/imgutils.h>
     #include <libavutil/opt.h>
-<<<<<<< HEAD
-=======
 #include <libavutil/display.h>
->>>>>>> private/main
     #include <libswscale/swscale.h>
     #include <libswresample/swresample.h>
     #include <libavutil/hwcontext.h>
@@ -40,8 +33,6 @@ extern "C"
 namespace SumPlayer
 {
 
-<<<<<<< HEAD
-=======
 static void initializePlainTextAssTrack(ASS_Track* track)
 {
     static const char header[] =
@@ -183,31 +174,18 @@ static ASS_Track* loadTextSubtitleTrack(
     return track;
 }
 
->>>>>>> private/main
 PlaybackEngine::PlaybackEngine()
     : m_formatCtx(nullptr)
     , m_videoCodecCtx(nullptr)
     , m_audioCodecCtx(nullptr)
     , m_videoFrame(nullptr)
     , m_audioFrame(nullptr)
-<<<<<<< HEAD
-    , m_videoFrameRGB(nullptr)
-=======
->>>>>>> private/main
     , m_swsCtx(nullptr)
     , m_swrCtx(nullptr)
     , m_videoStreamIndex(-1)
     , m_audioStreamIndex(-1)
     , m_width(0)
     , m_height(0)
-<<<<<<< HEAD
-    , m_frameRate(0.0)
-    , m_duration(0.0)
-    , m_sampleRate(44100)
-    , m_channels(2)
-    , m_rgbBuffer(nullptr)
-    , m_videoQueue(48)
-=======
     , m_videoOutputWidth(1920)
     , m_videoOutputHeight(1080)
     , m_assFrameWidth(0)
@@ -221,7 +199,6 @@ PlaybackEngine::PlaybackEngine()
     // RGB frames are large (about 24 MiB each at 4K). Keep this queue short
     // so decoding cannot buffer close to a gigabyte of uncompressed video.
     , m_videoQueue(4)
->>>>>>> private/main
     , m_audioQueue(120)
     , m_running(false)
     , m_isOpen(false)
@@ -231,15 +208,11 @@ PlaybackEngine::PlaybackEngine()
     , m_seekTarget(0.0)
     , m_swFrame(nullptr)
     , m_hwDeviceCtx(nullptr)
-<<<<<<< HEAD
-    , m_hwDecodeActive(false)
-=======
     , m_videoDecodeMode(VideoDecodeMode::Unknown)
     , m_videoFallbackPending(false)
     , m_decodedVideoFrameCount(0)
     , m_renderedVideoFrameCount(0)
     , m_lastDecodedVideoFrameMs(0)
->>>>>>> private/main
     , m_audioTrackChangeRequest(false)
     , m_audioTrackChangeTarget(-1)
     , m_audioSwitchPending(false)
@@ -248,10 +221,7 @@ PlaybackEngine::PlaybackEngine()
     , m_pendingSwrCtx(nullptr)
     , m_pendingAudioFrame(nullptr)
     , m_subtitleStreamIndex(-1)
-<<<<<<< HEAD
-=======
     , m_plainTextSubtitleReadOrder(1000000)
->>>>>>> private/main
     , m_subtitleCodecCtx(nullptr)
     , m_assLibrary(nullptr)
     , m_assRenderer(nullptr)
@@ -287,9 +257,6 @@ bool PlaybackEngine::open(const std::string& filepath)
         return false;
     }
 
-<<<<<<< HEAD
-    avformat_find_stream_info(m_formatCtx, nullptr);
-=======
     int streamInfoResult = avformat_find_stream_info(m_formatCtx, nullptr);
     if (streamInfoResult < 0)
     {
@@ -300,7 +267,6 @@ bool PlaybackEngine::open(const std::string& filepath)
         stop();
         return false;
     }
->>>>>>> private/main
 
     m_videoStreamIndex = av_find_best_stream(
         m_formatCtx, AVMEDIA_TYPE_VIDEO, -1, -1, nullptr, 0);
@@ -311,33 +277,15 @@ bool PlaybackEngine::open(const std::string& filepath)
     m_subtitleStreamIndex = av_find_best_stream(
     m_formatCtx, AVMEDIA_TYPE_SUBTITLE, -1, -1, nullptr, 0);
 
-<<<<<<< HEAD
-    if (m_videoStreamIndex < 0)
-    {
-        reportError(ErrorSeverity::Error, "This file has no video stream.");
-=======
     if (m_videoStreamIndex < 0 && m_audioStreamIndex < 0)
     {
         reportError(ErrorSeverity::Error, "This file has no playable audio or video stream.");
         stop();
->>>>>>> private/main
         return false;
     }
 
     if (m_subtitleStreamIndex >= 0) openSubtitleCodec();
 
-<<<<<<< HEAD
-    if (m_formatCtx->duration != AV_NOPTS_VALUE)
-        m_duration = (double)m_formatCtx->duration / AV_TIME_BASE;
-
-    AVStream* vStream = m_formatCtx->streams[m_videoStreamIndex];
-    if (vStream->avg_frame_rate.den != 0)
-        m_frameRate = (double)vStream->avg_frame_rate.num
-                    / (double)vStream->avg_frame_rate.den;
-
-    if (!openVideoCodec()) { stop(); return false; }
-    if (m_audioStreamIndex >= 0) openAudioCodec();
-=======
     m_duration = 0.0;
     m_mediaStartTime = m_formatCtx->start_time == AV_NOPTS_VALUE
         ? 0.0 : (double)m_formatCtx->start_time / AV_TIME_BASE;
@@ -366,28 +314,10 @@ bool PlaybackEngine::open(const std::string& filepath)
         stop();
         return false;
     }
->>>>>>> private/main
 
     m_videoFrame    = av_frame_alloc();
     m_swFrame = av_frame_alloc();
     m_audioFrame    = av_frame_alloc();
-<<<<<<< HEAD
-    m_videoFrameRGB = av_frame_alloc();
-
-    int bufSize = av_image_get_buffer_size(
-        AV_PIX_FMT_RGB24, m_width, m_height, 1);
-    m_rgbBuffer = (uint8_t*)av_malloc(bufSize);
-
-    av_image_fill_arrays(
-        m_videoFrameRGB->data,
-        m_videoFrameRGB->linesize,
-        m_rgbBuffer,
-        AV_PIX_FMT_RGB24,
-        m_width, m_height, 1
-    );
-
-=======
->>>>>>> private/main
     m_isOpen.store(true);
     std::cout << "[PlaybackEngine] Opened: " << filepath << std::endl;
     std::cout << "[PlaybackEngine] "
@@ -452,10 +382,7 @@ bool PlaybackEngine::openSubtitleCodec()
     }
 
     m_assTrack = ass_new_track(m_assLibrary);
-<<<<<<< HEAD
-=======
     m_plainTextSubtitleReadOrder = 1000000;
->>>>>>> private/main
 
     if (m_subtitleCodecCtx->subtitle_header && m_subtitleCodecCtx->subtitle_header_size > 0)
     {
@@ -465,12 +392,6 @@ bool PlaybackEngine::openSubtitleCodec()
     }
     else if (params->extradata && params->extradata_size > 0)
     {
-<<<<<<< HEAD
-        
-        ass_process_codec_private(m_assTrack,
-            (char*)params->extradata, params->extradata_size);
-    }
-=======
         ass_process_codec_private(m_assTrack,
             (char*)params->extradata, params->extradata_size);
     }
@@ -480,7 +401,6 @@ bool PlaybackEngine::openSubtitleCodec()
         // event format and readable style so their decoded text cues can render.
         initializePlainTextAssTrack(m_assTrack);
     }
->>>>>>> private/main
 
     std::cout << "[PlaybackEngine] Subtitle codec opened: " << codec->name << std::endl;
     return true;
@@ -536,8 +456,6 @@ void PlaybackEngine::decodeSubtitlePacket(AVPacket* packet)
             ass_process_chunk(m_assTrack, rect->ass,
                 (int)strlen(rect->ass), startMs, durationMs);
         }
-<<<<<<< HEAD
-=======
         else if (rect->type == SUBTITLE_TEXT && rect->text && m_assTrack)
         {
             long long startMs = (long long)((packetTime * 1000.0)
@@ -563,7 +481,6 @@ void PlaybackEngine::decodeSubtitlePacket(AVPacket* packet)
             ass_process_chunk(m_assTrack, chunk.data(), (int)chunk.size(),
                               startMs, durationMs);
         }
->>>>>>> private/main
         else if (rect->type == SUBTITLE_BITMAP && rect->data[0] && rect->data[1])
         {
             BitmapSubtitle bs;
@@ -627,9 +544,6 @@ void PlaybackEngine::compositeSubtitles(uint8_t* rgbData, int linesize, int widt
 
     std::lock_guard<std::mutex> lock(m_subtitleMutex);
 
-<<<<<<< HEAD
-    long long timestampMs = (long long)(videoPts * 1000.0);
-=======
     if (m_assFrameWidth != width || m_assFrameHeight != height)
     {
         ass_set_frame_size(m_assRenderer, width, height);
@@ -644,7 +558,6 @@ void PlaybackEngine::compositeSubtitles(uint8_t* rgbData, int linesize, int widt
     const int verticalOffsetPixels = (int)std::lround(
         m_subtitleVerticalOffset.load() * height);
     long long timestampMs = (long long)(subtitlePts * 1000.0);
->>>>>>> private/main
     int changeDetected = 0;
 
     ASS_Image* img = ass_render_frame(
@@ -669,11 +582,7 @@ void PlaybackEngine::compositeSubtitles(uint8_t* rgbData, int linesize, int widt
 
         for (int y = 0; y < img->h; y++)
         {
-<<<<<<< HEAD
-            int destY = img->dst_y + y;
-=======
             int destY = img->dst_y + y - verticalOffsetPixels;
->>>>>>> private/main
             if (destY < 0 || destY >= height) continue;
 
             for (int x = 0; x < img->w; x++)
@@ -701,26 +610,6 @@ void PlaybackEngine::compositeBitmapSubtitle(uint8_t* rgbData, int linesize, int
 {
     std::lock_guard<std::mutex> lock(m_subtitleMutex);
 
-<<<<<<< HEAD
-    while (!m_bitmapSubtitles.empty() && videoPts > m_bitmapSubtitles.front().endTime)
-        m_bitmapSubtitles.pop_front();
-
-    for (const BitmapSubtitle& bs : m_bitmapSubtitles)
-    {
-        if (videoPts < bs.startTime || videoPts > bs.endTime) continue;
-
-        for (int y = 0; y < bs.h; y++)
-        {
-            int destY = bs.y + y;
-            if (destY < 0 || destY >= height) continue;
-
-            for (int x = 0; x < bs.w; x++)
-            {
-                int destX = bs.x + x;
-                if (destX < 0 || destX >= width) continue;
-
-                size_t off = ((size_t)y * bs.w + x) * 4;
-=======
     const double subtitlePts = videoPts - m_subtitleDelaySeconds.load();
     const double subtitleScale = m_subtitleFontScale.load();
     const int verticalOffsetPixels = (int)std::lround(
@@ -760,7 +649,6 @@ void PlaybackEngine::compositeBitmapSubtitle(uint8_t* rgbData, int linesize, int
                 if (destX < 0 || destX >= width) continue;
 
                 size_t off = ((size_t)sourceY * bs.w + sourceX) * 4;
->>>>>>> private/main
                 uint8_t r = bs.rgba[off + 0];
                 uint8_t g = bs.rgba[off + 1];
                 uint8_t b = bs.rgba[off + 2];
@@ -769,11 +657,7 @@ void PlaybackEngine::compositeBitmapSubtitle(uint8_t* rgbData, int linesize, int
                 if (alpha == 0) continue;
                 float a = alpha / 255.0f;
 
-<<<<<<< HEAD
-                int pixelOffset = destY * linesize + destX * 3;
-=======
             int pixelOffset = destY * linesize + destX * 3;
->>>>>>> private/main
                 uint8_t* dst = rgbData + pixelOffset;
 
                 dst[0] = (uint8_t)(r * a + dst[0] * (1.0f - a));
@@ -786,10 +670,7 @@ void PlaybackEngine::compositeBitmapSubtitle(uint8_t* rgbData, int linesize, int
 
 bool PlaybackEngine::openVideoCodec()
 {
-<<<<<<< HEAD
-=======
     m_videoFallbackPending = false;
->>>>>>> private/main
     AVStream*          stream = m_formatCtx->streams[m_videoStreamIndex];
     AVCodecParameters* params = stream->codecpar;
     const AVCodec*     codec  = avcodec_find_decoder(params->codec_id);
@@ -799,22 +680,6 @@ bool PlaybackEngine::openVideoCodec()
         return false;
     }
 
-<<<<<<< HEAD
-    m_videoCodecCtx = avcodec_alloc_context3(codec);
-    if(!m_videoCodecCtx) return false;
-
-    avcodec_parameters_to_context(m_videoCodecCtx, params);
-    if(initHwDecoder())
-    {
-        m_videoCodecCtx->hw_device_ctx = av_buffer_ref(m_hwDeviceCtx);
-        m_videoCodecCtx->opaque = this;
-        m_videoCodecCtx->get_format = getHwFormat;
-    }
-    avcodec_open2(m_videoCodecCtx, codec, nullptr);
-
-    m_width  = m_videoCodecCtx->width;
-    m_height = m_videoCodecCtx->height;
-=======
     const AVPacketSideData* matrixSideData = av_packet_side_data_get(
         stream->codecpar->coded_side_data,
         stream->codecpar->nb_coded_side_data,
@@ -882,31 +747,19 @@ bool PlaybackEngine::openVideoCodec()
     m_height = m_videoCodecCtx->height;
     m_lastDecodedVideoFrameMs.store(std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::steady_clock::now().time_since_epoch()).count());
->>>>>>> private/main
 
     if (m_assRenderer)
     {
         ass_set_frame_size(m_assRenderer, m_width, m_height);
         ass_set_storage_size(m_assRenderer, m_width, m_height);
-<<<<<<< HEAD
-=======
         m_assFrameWidth = m_width;
         m_assFrameHeight = m_height;
->>>>>>> private/main
     }
 
     m_swsCtx = nullptr; 
     return true;
 }
 
-<<<<<<< HEAD
-void PlaybackEngine::setSubtitleFontScale(double scale)
-{
-    if (m_assRenderer)
-    {
-        ass_set_font_scale(m_assRenderer, scale);
-    }
-=======
 bool PlaybackEngine::fallbackVideoDecoderToSoftware()
 {
     if (!m_videoCodecCtx ||
@@ -976,7 +829,6 @@ void PlaybackEngine::setSubtitleVerticalOffset(double fraction)
 double PlaybackEngine::getSubtitleVerticalOffset() const
 {
     return m_subtitleVerticalOffset.load();
->>>>>>> private/main
 }
 
 
@@ -999,11 +851,7 @@ AVPixelFormat PlaybackEngine::getHwFormat(AVCodecContext* ctx, const AVPixelForm
         if (*p == AV_PIX_FMT_D3D11)
         {
             PlaybackEngine* self = static_cast<PlaybackEngine*>(ctx->opaque);
-<<<<<<< HEAD
-            self->m_hwDecodeActive = true;
-=======
             self->m_videoDecodeMode.store(VideoDecodeMode::D3D11VA);
->>>>>>> private/main
             std::cout << "[PlaybackEngine] Hardware pixel format negotiated: D3D11 decode ACTIVE." << std::endl;
             return AV_PIX_FMT_D3D11;
         }
@@ -1011,10 +859,7 @@ AVPixelFormat PlaybackEngine::getHwFormat(AVCodecContext* ctx, const AVPixelForm
     PlaybackEngine* self = static_cast<PlaybackEngine*>(ctx->opaque);
     if (self)
     {
-<<<<<<< HEAD
-=======
         self->m_videoDecodeMode.store(VideoDecodeMode::Software);
->>>>>>> private/main
         self->reportError(ErrorSeverity::Info, "This video's format isn't supported by hardware acceleration — using software decoding.");
     }
     return formats[0];
@@ -1022,41 +867,6 @@ AVPixelFormat PlaybackEngine::getHwFormat(AVCodecContext* ctx, const AVPixelForm
 
 bool PlaybackEngine::openAudioCodec()
 {
-<<<<<<< HEAD
-    AVStream*          stream = m_formatCtx->streams[m_audioStreamIndex];
-    AVCodecParameters* params = stream->codecpar;
-    const AVCodec*     codec  = avcodec_find_decoder(params->codec_id);
-    if (!codec) 
-    {
-        reportError(ErrorSeverity::Warning, "This file's audio format is not supported. Video will play without sound.");
-        return false;
-    }
-
-    m_audioCodecCtx = avcodec_alloc_context3(codec);
-    avcodec_parameters_to_context(m_audioCodecCtx, params);
-    avcodec_open2(m_audioCodecCtx, codec, nullptr);
-
-    m_sampleRate = params->sample_rate;
-    m_channels   = params->ch_layout.nb_channels;
-
-    m_swrCtx = swr_alloc();
-    AVChannelLayout outLayout = AV_CHANNEL_LAYOUT_STEREO;
-
-    av_opt_set_chlayout  (m_swrCtx, "in_chlayout",
-                          &params->ch_layout, 0);
-    av_opt_set_int       (m_swrCtx, "in_sample_rate",
-                           m_sampleRate, 0);
-    av_opt_set_sample_fmt(m_swrCtx, "in_sample_fmt",
-                          (AVSampleFormat)params->format, 0);
-    av_opt_set_chlayout  (m_swrCtx, "out_chlayout",
-                          &outLayout, 0);
-    av_opt_set_int       (m_swrCtx, "out_sample_rate",
-                           44100, 0);
-    av_opt_set_sample_fmt(m_swrCtx, "out_sample_fmt",
-                           AV_SAMPLE_FMT_S16, 0);
-
-    swr_init(m_swrCtx);
-=======
     auto fail = [this](const std::string& message, int error = 0)
     {
         if (error < 0)
@@ -1126,7 +936,6 @@ bool PlaybackEngine::openAudioCodec()
     if (result < 0)
         return fail("Could not initialize audio conversion", result);
 
->>>>>>> private/main
     return true;
 }
 
@@ -1134,10 +943,7 @@ void PlaybackEngine::play()
 {
     if (!m_isOpen.load()) return;
 
-<<<<<<< HEAD
-=======
     m_paused.store(false);
->>>>>>> private/main
     m_videoQueue.reset();
     m_audioQueue.reset();
     m_avSync.start();
@@ -1174,13 +980,6 @@ void PlaybackEngine::requestSeek(double targetSeconds)
 
 void PlaybackEngine::performSeek(double targetSeconds)
 {
-<<<<<<< HEAD
-    std::cout << "[PlaybackEngine] Seeking to " << targetSeconds << "s" <<std::endl;
-
-    int64_t Target =  (int64_t)(targetSeconds * AV_TIME_BASE);
-
-    int result = av_seek_frame(m_formatCtx, -1, Target, AVSEEK_FLAG_BACKWARD);
-=======
     std::cout << "[PlaybackEngine] Seeking to " << targetSeconds << "s" << std::endl;
 
     int64_t Target = static_cast<int64_t>(
@@ -1190,36 +989,12 @@ void PlaybackEngine::performSeek(double targetSeconds)
                                     INT64_MAX, AVSEEK_FLAG_BACKWARD);
     if (result < 0)
         result = av_seek_frame(m_formatCtx, -1, Target, AVSEEK_FLAG_BACKWARD);
->>>>>>> private/main
 
     if(result < 0){
         std::cout << "[PlaybackEngine] Seek failed." << std::endl;
         return;
     }
 
-<<<<<<< HEAD
-    if (m_assTrack)
-        {
-            std::lock_guard<std::mutex> lock(m_subtitleMutex);
-            ass_free_track(m_assTrack);
-            m_assTrack = ass_new_track(m_assLibrary);
-            if (m_subtitleCodecCtx && m_subtitleCodecCtx->subtitle_header
-                && m_subtitleCodecCtx->subtitle_header_size > 0)
-            {
-                ass_process_codec_private(m_assTrack,
-                    (char*)m_subtitleCodecCtx->subtitle_header,
-                    m_subtitleCodecCtx->subtitle_header_size);
-            }
-        }
-
-        {
-            std::lock_guard<std::mutex> lock(m_subtitleMutex);
-            m_bitmapSubtitles.clear();
-        }
-
-    if(m_videoCodecCtx) avcodec_flush_buffers(m_videoCodecCtx);
-    if(m_audioCodecCtx) avcodec_flush_buffers(m_audioCodecCtx);
-=======
     // Discard packets buffered by the demuxer before the seek. Not all
     // formats leave identical internal read state after av_seek_frame().
     avformat_flush(m_formatCtx);
@@ -1241,20 +1016,10 @@ void PlaybackEngine::performSeek(double targetSeconds)
             reportError(ErrorSeverity::Warning,
                 "Could not reset audio resampler after seeking.");
     }
->>>>>>> private/main
 
     m_videoQueue.reset();
     m_audioQueue.reset();
 
-<<<<<<< HEAD
-    m_startPts = -1.0;
-    m_avSync.stop();
-    m_avSync.start();
-
-    m_avSync.requestClockReset();
-
-    std::cout << "[PlaybackEngine] Seek completed."<<std::endl;
-=======
     m_videoClockResetRequested.store(true);
     m_seekVideoReady.store(m_videoStreamIndex < 0);
     m_seekAudioReady.store(m_audioStreamIndex < 0);
@@ -1264,7 +1029,6 @@ void PlaybackEngine::performSeek(double targetSeconds)
     m_avSync.requestClockReset(true);
 
     std::cout << "[PlaybackEngine] Seek completed." << std::endl;
->>>>>>> private/main
 }
 
 void PlaybackEngine::requestSubtitleTrackChange(int streamIndex)
@@ -1278,11 +1042,6 @@ int PlaybackEngine::getCurrentSubtitleStreamIndex() const
     return m_subtitleStreamIndex;
 }
 
-<<<<<<< HEAD
-void PlaybackEngine::performSubtitleTrackChange(int newStreamIndex)
-{
-    if (newStreamIndex == m_subtitleStreamIndex) return;
-=======
 std::string PlaybackEngine::getExternalSubtitleFilePath() const
 {
     std::lock_guard<std::mutex> lock(m_subtitleMutex);
@@ -1297,7 +1056,6 @@ void PlaybackEngine::performSubtitleTrackChange(int newStreamIndex)
         std::lock_guard<std::mutex> lock(m_subtitleMutex);
         if (m_externalSubtitleFilePath.empty()) return;
     }
->>>>>>> private/main
 
     std::cout << "[Timing] performAudioTrackChange STARTED at "
            << std::chrono::steady_clock::now().time_since_epoch().count() << std::endl;
@@ -1316,10 +1074,7 @@ void PlaybackEngine::performSubtitleTrackChange(int newStreamIndex)
             m_assTrack = nullptr;
         }
         m_bitmapSubtitles.clear();
-<<<<<<< HEAD
-=======
         m_externalSubtitleFilePath.clear();
->>>>>>> private/main
     }
 
     m_subtitleStreamIndex = newStreamIndex;
@@ -1349,8 +1104,6 @@ void PlaybackEngine::performLoadSubtitleFile(const std::string& filepath)
 {
     if (!m_assLibrary) return;
 
-<<<<<<< HEAD
-=======
     auto installTrack = [this, &filepath](ASS_Track* track)
     {
         if (m_subtitleCodecCtx) avcodec_free_context(&m_subtitleCodecCtx);
@@ -1389,7 +1142,6 @@ void PlaybackEngine::performLoadSubtitleFile(const std::string& filepath)
         return;
     }
 
->>>>>>> private/main
     std::ifstream file(filepath, std::ios::binary);
     if (!file.is_open())
     {
@@ -1431,29 +1183,7 @@ void PlaybackEngine::performLoadSubtitleFile(const std::string& filepath)
         return;
     }
 
-<<<<<<< HEAD
-    if (m_subtitleCodecCtx)
-    {
-        avcodec_free_context(&m_subtitleCodecCtx);
-        m_subtitleCodecCtx = nullptr;
-    }
-    m_subtitleStreamIndex = -1;
-
-    {
-        std::lock_guard<std::mutex> lock(m_subtitleMutex);
-        if (m_assTrack)
-        {
-            ass_free_track(m_assTrack);
-        }
-        m_assTrack = newTrack;
-    }
-
-    m_videoQueue.reset();
-
-    std::cout << "[PlaybackEngine] Loaded external subtitle file: " << filepath << std::endl;
-=======
     installTrack(newTrack);
->>>>>>> private/main
 }
 
 void PlaybackEngine::performAudioTrackChange(int newStreamIndex)
@@ -1579,10 +1309,7 @@ bool PlaybackEngine::isLoopEnabled() const
 void PlaybackEngine::stop()
 {
     m_running.store(false);
-<<<<<<< HEAD
-=======
     m_paused.store(false);
->>>>>>> private/main
     m_avSync.stop();
 
     m_videoQueue.stop();
@@ -1591,25 +1318,12 @@ void PlaybackEngine::stop()
     if (m_decodeThread.joinable())
         m_decodeThread.join();
 
-<<<<<<< HEAD
-    if (m_rgbBuffer)
-    {
-        av_free(m_rgbBuffer);
-        m_rgbBuffer = nullptr;
-    }
-    if (m_videoFrameRGB)
-    {
-        av_frame_free(&m_videoFrameRGB);
-        m_videoFrameRGB = nullptr;
-    }
-=======
     m_seekRequested.store(false);
     m_videoClockResetRequested.store(false);
     m_seekRecoveryActive.store(false);
     m_seekVideoReady.store(false);
     m_seekAudioReady.store(false);
 
->>>>>>> private/main
     if (m_videoFrame)
     {
         av_frame_free(&m_videoFrame);
@@ -1656,12 +1370,6 @@ void PlaybackEngine::stop()
         m_hwDeviceCtx = nullptr;
     }
 
-<<<<<<< HEAD
-    if (m_assTrack)
-    {
-        ass_free_track(m_assTrack);
-        m_assTrack = nullptr;
-=======
     {
         std::lock_guard<std::mutex> lock(m_subtitleMutex);
         if (m_assTrack)
@@ -1671,7 +1379,6 @@ void PlaybackEngine::stop()
         }
         m_bitmapSubtitles.clear();
         m_externalSubtitleFilePath.clear();
->>>>>>> private/main
     }
     if (m_subtitleCodecCtx)
     {
@@ -1680,15 +1387,11 @@ void PlaybackEngine::stop()
     }
     m_subtitleStreamIndex = -1;
 
-<<<<<<< HEAD
-    m_hwDecodeActive = false;
-=======
     m_videoDecodeMode.store(VideoDecodeMode::Unknown);
     m_videoFallbackPending = false;
     m_decodedVideoFrameCount.store(0);
     m_renderedVideoFrameCount.store(0);
     m_lastDecodedVideoFrameMs.store(0);
->>>>>>> private/main
 
     cancelPendingAudioSwitch();
     std::lock_guard<std::mutex> lock(m_subtitleMutex);
@@ -1709,11 +1412,7 @@ void PlaybackEngine::decodeLoop()
 
     while (m_running.load())
 {
-<<<<<<< HEAD
-    if (m_seekRequested.load())
-=======
     if (!m_seekRecoveryActive.load() && m_seekRequested.exchange(false))
->>>>>>> private/main
     {
         m_videoQueue.interrupt();
         m_audioQueue.interrupt();
@@ -1721,10 +1420,6 @@ void PlaybackEngine::decodeLoop()
         performSeek(target);
         m_videoQueue.clearInterrupt();
         m_audioQueue.clearInterrupt();
-<<<<<<< HEAD
-        m_seekRequested.store(false);
-=======
->>>>>>> private/main
         continue;
     }
 
@@ -1773,10 +1468,7 @@ void PlaybackEngine::decodeLoop()
     int result = av_read_frame(m_formatCtx, packet);
     if (result < 0)
     {
-<<<<<<< HEAD
-=======
         m_seekRecoveryActive.store(false);
->>>>>>> private/main
         if (m_loopEnabled.load())
             {
                 std::cout << "[DecodeLoop] EOF reached — looping back to start." << std::endl;
@@ -1844,15 +1536,12 @@ std::vector<AudioTrackInfo> PlaybackEngine::getAudioTracks() const
 
             AVDictionaryEntry* lang = av_dict_get(stream->metadata, "language", nullptr, 0);
             info.language = lang ? lang->value : "und";
-<<<<<<< HEAD
-=======
             AVDictionaryEntry* title = av_dict_get(stream->metadata, "title", nullptr, 0);
             info.title = title ? title->value : "";
             info.channelCount = stream->codecpar->ch_layout.nb_channels;
             info.sampleRate = stream->codecpar->sample_rate;
             info.isDefault = (stream->disposition & AV_DISPOSITION_DEFAULT) != 0;
             info.isCommentary = (stream->disposition & AV_DISPOSITION_COMMENT) != 0;
->>>>>>> private/main
 
             const AVCodec* codec = avcodec_find_decoder(stream->codecpar->codec_id);
             info.codecName = codec ? codec->name : "unknown";
@@ -1878,14 +1567,11 @@ std::vector<SubtitleTrackInfo> PlaybackEngine::getSubtitleTracks() const
 
             AVDictionaryEntry* lang = av_dict_get(stream->metadata, "language", nullptr, 0);
             info.language = lang ? lang->value : "und";
-<<<<<<< HEAD
-=======
             AVDictionaryEntry* title = av_dict_get(stream->metadata, "title", nullptr, 0);
             info.title = title ? title->value : "";
             info.isDefault = (stream->disposition & AV_DISPOSITION_DEFAULT) != 0;
             info.isForced = (stream->disposition & AV_DISPOSITION_FORCED) != 0;
             info.isHearingImpaired = (stream->disposition & AV_DISPOSITION_HEARING_IMPAIRED) != 0;
->>>>>>> private/main
 
             const AVCodec* codec = avcodec_find_decoder(stream->codecpar->codec_id);
             info.codecName = codec ? codec->name : "unknown";
@@ -1900,10 +1586,6 @@ std::vector<SubtitleTrackInfo> PlaybackEngine::getSubtitleTracks() const
 
 void PlaybackEngine::decodeVideoPacket(AVPacket* packet)
 {
-<<<<<<< HEAD
-    int result = avcodec_send_packet(m_videoCodecCtx, packet);
-    if (result < 0 && packet != nullptr) return;
-=======
     if (!m_videoCodecCtx || !m_videoFrame) return;
 
     if (m_videoDecodeMode.load() == VideoDecodeMode::D3D11VA &&
@@ -1941,21 +1623,11 @@ void PlaybackEngine::decodeVideoPacket(AVPacket* packet)
         }
         return;
     }
->>>>>>> private/main
 
     while (true)
     {
         result = avcodec_receive_frame(m_videoCodecCtx, m_videoFrame);
         if (result == AVERROR(EAGAIN) || result == AVERROR_EOF) break;
-<<<<<<< HEAD
-        if (result < 0) break;
-
-        double pts = 0.0;
-        if (m_videoFrame->pts != AV_NOPTS_VALUE)
-        {
-            AVStream* stream = m_formatCtx->streams[m_videoStreamIndex];
-            pts = (double)m_videoFrame->pts * av_q2d(stream->time_base);
-=======
         if (result < 0)
         {
             if (m_videoDecodeMode.load() == VideoDecodeMode::D3D11VA)
@@ -1980,7 +1652,6 @@ void PlaybackEngine::decodeVideoPacket(AVPacket* packet)
         {
             AVStream* stream = m_formatCtx->streams[m_videoStreamIndex];
             pts = (double)frameTimestamp * av_q2d(stream->time_base) - m_mediaStartTime;
->>>>>>> private/main
         }
 
         AVFrame* scaleSource = m_videoFrame;
@@ -1990,10 +1661,6 @@ void PlaybackEngine::decodeVideoPacket(AVPacket* packet)
             int transferResult = av_hwframe_transfer_data(m_swFrame, m_videoFrame, 0);
             if (transferResult < 0)
             {
-<<<<<<< HEAD
-                std::cout << "[PlaybackEngine] Failed to transfer hardware frame." << std::endl;
-                av_frame_unref(m_videoFrame);
-=======
                 av_frame_unref(m_videoFrame);
                 if (!m_videoFallbackPending)
                 {
@@ -2001,23 +1668,11 @@ void PlaybackEngine::decodeVideoPacket(AVPacket* packet)
                     reportError(ErrorSeverity::Info,
                         "GPU frame transfer failed; switching to software decoding at the next keyframe.");
                 }
->>>>>>> private/main
                 continue;
             }
             scaleSource = m_swFrame;
         }
 
-<<<<<<< HEAD
-        if (!m_swsCtx)
-        {
-            m_swsCtx = sws_getContext(
-                m_width, m_height, (AVPixelFormat)scaleSource->format,
-                m_width, m_height, AV_PIX_FMT_RGB24,
-                SWS_BILINEAR, nullptr, nullptr, nullptr
-            );
-        }
-
-=======
         const int frameWidth = scaleSource->width;
         const int frameHeight = scaleSource->height;
         const int targetWidth = m_videoOutputWidth.load();
@@ -2073,32 +1728,10 @@ void PlaybackEngine::decodeVideoPacket(AVPacket* packet)
         uint8_t* rgbData[4] = { vf.data.data(), nullptr, nullptr, nullptr };
         int rgbLinesize[4] = { vf.linesize, 0, 0, 0 };
 
->>>>>>> private/main
         sws_scale(
             m_swsCtx,
             scaleSource->data,
             scaleSource->linesize,
-<<<<<<< HEAD
-            0, m_height,
-            m_videoFrameRGB->data,
-            m_videoFrameRGB->linesize
-        );
-
-    
-
-        VideoFrame vf;
-        vf.width    = m_width;
-        vf.height   = m_height;
-        vf.linesize = m_videoFrameRGB->linesize[0];
-        vf.pts      = pts;
-
-        int dataSize = vf.linesize * m_height;
-        vf.data.resize(dataSize);
-        std::memcpy(vf.data.data(),
-                    m_videoFrameRGB->data[0], dataSize);
-
-        m_videoQueue.push(std::move(vf));
-=======
             0, frameHeight,
             rgbData,
             rgbLinesize
@@ -2119,7 +1752,6 @@ void PlaybackEngine::decodeVideoPacket(AVPacket* packet)
                     m_seekRecoveryActive.store(false);
             }
         }
->>>>>>> private/main
         if (scaleSource == m_swFrame)
         {
             av_frame_unref(m_swFrame);
@@ -2142,12 +1774,6 @@ void PlaybackEngine::decodeAudioPacket(AVPacket* packet)
         if (result < 0) break;
 
         double pts = 0.0;
-<<<<<<< HEAD
-        if (m_audioFrame->pts != AV_NOPTS_VALUE)
-        {
-            AVStream* stream = m_formatCtx->streams[m_audioStreamIndex];
-            pts = (double)m_audioFrame->pts * av_q2d(stream->time_base);
-=======
         int64_t frameTimestamp = m_audioFrame->best_effort_timestamp;
         if (frameTimestamp == AV_NOPTS_VALUE) frameTimestamp = m_audioFrame->pts;
         if (frameTimestamp == AV_NOPTS_VALUE && packet)
@@ -2157,19 +1783,15 @@ void PlaybackEngine::decodeAudioPacket(AVPacket* packet)
         {
             AVStream* stream = m_formatCtx->streams[m_audioStreamIndex];
             pts = (double)frameTimestamp * av_q2d(stream->time_base) - m_mediaStartTime;
->>>>>>> private/main
         }
 
         int outSamples = swr_get_out_samples(
             m_swrCtx, m_audioFrame->nb_samples);
-<<<<<<< HEAD
-=======
         if (outSamples <= 0 || outSamples > INT_MAX / (2 * (int)sizeof(int16_t)))
         {
             av_frame_unref(m_audioFrame);
             continue;
         }
->>>>>>> private/main
         int bufSize = outSamples * 2 * sizeof(int16_t);
 
         std::vector<uint8_t> buffer(bufSize);
@@ -2192,16 +1814,12 @@ void PlaybackEngine::decodeAudioPacket(AVPacket* packet)
             int actualSize = converted * 2 * sizeof(int16_t);
             af.data.resize(actualSize);
             std::memcpy(af.data.data(), buffer.data(), actualSize);
-<<<<<<< HEAD
-            m_audioQueue.push(std::move(af));
-=======
             if (m_audioQueue.push(std::move(af)) && m_seekRecoveryActive.load())
             {
                 m_seekAudioReady.store(true);
                 if (m_seekVideoReady.load())
                     m_seekRecoveryActive.store(false);
             }
->>>>>>> private/main
         }
 
         av_frame_unref(m_audioFrame);
@@ -2212,11 +1830,6 @@ void PlaybackEngine::renderNextFrame()
 {
     if (!m_isOpen.load()) return;
     if (m_paused.load()) return;
-<<<<<<< HEAD
-
-    VideoFrame frame;
-    if (!m_videoQueue.peek(frame))
-=======
     if (!m_videoCodecCtx) return;
 
     // The decoder thread requests a clock restart after seeks. Reset render
@@ -2227,24 +1840,15 @@ void PlaybackEngine::renderNextFrame()
     double nextPts = 0.0;
     if (!m_videoQueue.inspectFront([&nextPts](const VideoFrame& frame)
         { nextPts = frame.pts; }))
->>>>>>> private/main
         return;
 
     if (m_startPts < 0.0)
     {
-<<<<<<< HEAD
-        m_startPts      = frame.pts;
-        m_startWallTime = std::chrono::steady_clock::now();
-    }
-
-    double frameDue = frame.pts - m_startPts;
-=======
         m_startPts      = nextPts;
         m_startWallTime = std::chrono::steady_clock::now();
     }
 
     double frameDue = nextPts - m_startPts;
->>>>>>> private/main
 
     double syncTime;
     if (m_avSync.isClockSet())
@@ -2258,15 +1862,6 @@ void PlaybackEngine::renderNextFrame()
         syncTime = elapsed.count();
     }
 
-<<<<<<< HEAD
-    if (syncTime < frameDue - 0.002)
-        return;
-
-    m_videoQueue.tryPop(frame);
-
-    if (syncTime > frameDue + 0.100)
-        return;
-=======
     // MOV edit lists and track timescales can produce large timestamp jumps.
     // Re-anchor a video frame that is far ahead of the audio clock so it does
     // not remain queued forever while audio continues.
@@ -2304,20 +1899,11 @@ void PlaybackEngine::renderNextFrame()
             break;
         frame = std::move(newerFrame);
     }
->>>>>>> private/main
 
     compositeSubtitles(frame.data.data(), frame.linesize, frame.width, frame.height, frame.pts);
     compositeBitmapSubtitle(frame.data.data(), frame.linesize, frame.width, frame.height, frame.pts);
 
     if (m_videoFrameCallback)
-<<<<<<< HEAD
-        m_videoFrameCallback(
-            frame.data.data(),
-            frame.width,
-            frame.height,
-            frame.linesize
-        );
-=======
     {
         m_videoFrameCallback(
             std::move(frame.data),
@@ -2329,7 +1915,6 @@ void PlaybackEngine::renderNextFrame()
         );
         m_renderedVideoFrameCount.fetch_add(1);
     }
->>>>>>> private/main
 }
 
 void PlaybackEngine::setVideoFrameCallback(VideoFrameCallback cb)
@@ -2337,23 +1922,18 @@ void PlaybackEngine::setVideoFrameCallback(VideoFrameCallback cb)
     m_videoFrameCallback = cb;
 }
 
-<<<<<<< HEAD
-=======
 void PlaybackEngine::setVideoOutputSize(int width, int height)
 {
     m_videoOutputWidth.store(std::max(1, width));
     m_videoOutputHeight.store(std::max(1, height));
 }
 
->>>>>>> private/main
 bool   PlaybackEngine::isPlaying()   const { return m_running.load(); }
 double PlaybackEngine::getDuration()  const { return m_duration;       }
 double PlaybackEngine::getPosition()  const { return m_avSync.getAudioClock(); }
 int    PlaybackEngine::getWidth()     const { return m_width;          }
 int    PlaybackEngine::getHeight()    const { return m_height;         }
 double PlaybackEngine::getFrameRate() const { return m_frameRate;      }
-<<<<<<< HEAD
-=======
 PlaybackEngine::VideoDecodeMode PlaybackEngine::getVideoDecodeMode() const
 {
     return m_videoDecodeMode.load();
@@ -2370,6 +1950,5 @@ int PlaybackEngine::getQueuedVideoFrameCount() const
 {
     return m_videoQueue.size();
 }
->>>>>>> private/main
 
 }

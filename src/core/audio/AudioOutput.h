@@ -9,10 +9,6 @@
 #include <QObject>
 
 #include <atomic>
-<<<<<<< HEAD
-#include <chrono>
-=======
->>>>>>> private/main
 #include <memory>
 
 namespace SumPlayer
@@ -62,11 +58,7 @@ namespace SumPlayer
 
         bool m_firstFrameFed;
         double m_firstPts;
-<<<<<<< HEAD
-        std::chrono::steady_clock::time_point m_firstFeedTime;
-=======
         qint64 m_clockBaseProcessedUSecs;
->>>>>>> private/main
 
         bool m_paused;
         std::atomic<float> m_volume;

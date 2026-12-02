@@ -10,15 +10,4 @@ struct PlaylistItem
     std::string thumbnailPath;
 };
 
-<<<<<<< HEAD
-struct AudioTrackInfo
-{
-    int streamIndex;
-    std::string language;
-    std::string codecName;
-};
-
 }
-=======
-}
->>>>>>> private/main

@@ -24,17 +24,12 @@ namespace SumPlayer{
             void playRequested(int itemIndex, const QString& filepath);
             void playlistsChanged();
 
-<<<<<<< HEAD
-        private:
-            void refreshItems();
-=======
         protected:
             void resizeEvent(QResizeEvent* event) override;
 
         private:
             void refreshItems();
             void reflowItems();
->>>>>>> private/main
             void onAddFileClicked();
             void onItemRenameRequested(int itemIndex);
             void onItemDeleteRequested(int itemIndex);
@@ -42,14 +37,6 @@ namespace SumPlayer{
             PlaylistManager* m_playlistManager;
             int m_currentPlaylistIndex;
 
-<<<<<<< HEAD
-            QLabel* m_nameLabel;
-            QLabel* m_metaLabel;
-            QGridLayout* m_itemsGrid;
-            QLabel* m_emptyLabel;
-    };
-}
-=======
             QString afterRename;
 
             QLabel* m_nameLabel;
@@ -58,4 +45,3 @@ namespace SumPlayer{
             QLabel* m_emptyLabel;
     };
 }
->>>>>>> private/main
