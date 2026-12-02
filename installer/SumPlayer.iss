@@ -1,10 +1,6 @@
 [Setup]
 AppName=SUM PLAYER
-<<<<<<< HEAD
-AppVersion=1.0.0
-=======
 AppVersion=2.0.0
->>>>>>> private/main
 AppPublisher=SancTech
 DefaultDirName={autopf}\SumPlayer
 DefaultGroupName=SUM PLAYER

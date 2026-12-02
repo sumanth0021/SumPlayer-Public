@@ -1,16 +1,11 @@
 #include "ui/widgets/VideoWidget.h"
 #include <QPainter>
 #include <QMutexLocker>
-<<<<<<< HEAD
-=======
 #include <cmath>
->>>>>>> private/main
 
 namespace SumPlayer
 {
 
-<<<<<<< HEAD
-=======
 namespace
 {
 void releaseFrameBuffer(void* data)
@@ -19,7 +14,6 @@ void releaseFrameBuffer(void* data)
 }
 }
 
->>>>>>> private/main
 VideoWidget::VideoWidget(QWidget* parent)
     : QWidget(parent)
     , m_aspectMode(AspectRatioMode::Fit)
@@ -33,17 +27,6 @@ VideoWidget::~VideoWidget()
 }
 
 void VideoWidget::displayFrame(
-<<<<<<< HEAD
-    const uint8_t* data,
-    int            width,
-    int            height,
-    int            linesize)
-{
-    QMutexLocker locker(&m_frameMutex);
-
-    m_currentFrame = QImage(data, width, height, linesize,
-                            QImage::Format_RGB888).copy();
-=======
     std::vector<uint8_t>&& data,
     int            width,
     int            height,
@@ -64,7 +47,6 @@ void VideoWidget::displayFrame(
                             QImage::Format_RGB888, releaseFrameBuffer, cleanupOwner);
     m_displayAspectRatio = displayAspectRatio;
     m_displayRotationDegrees = displayRotationDegrees;
->>>>>>> private/main
 
     update();
 }
@@ -80,8 +62,6 @@ AspectRatioMode VideoWidget::getAspectRatioMode() const
     return m_aspectMode;
 }
 
-<<<<<<< HEAD
-=======
 QRect VideoWidget::visibleVideoRect()
 {
     QMutexLocker locker(&m_frameMutex);
@@ -106,25 +86,11 @@ QRect VideoWidget::visibleVideoRect()
     return QRect((width() - w) / 2, (height() - h) / 2, w, h);
 }
 
->>>>>>> private/main
 void VideoWidget::paintEvent(QPaintEvent* event)
 {
     Q_UNUSED(event);
 
     QPainter painter(this);
-<<<<<<< HEAD
-    painter.setRenderHint(QPainter::SmoothPixmapTransform);
-    painter.fillRect(rect(), Qt::black);
-
-    if (m_currentFrame.isNull())
-        return;
-
-    QMutexLocker locker(&m_frameMutex);
-
-    QSize widgetSize = size();
-
-    // Fit keeps the full frame visible; Fill crops a little so the screen is covered.
-=======
     // Video is updated continuously; nearest-neighbor scaling avoids an
     // expensive CPU resample on every paint when decoding high-resolution media.
     painter.setRenderHint(QPainter::SmoothPixmapTransform, false);
@@ -142,20 +108,15 @@ void VideoWidget::paintEvent(QPaintEvent* event)
         ? m_displayAspectRatio
         : (double)m_currentFrame.width() / m_currentFrame.height();
     const double orientedRatio = quarterTurn ? 1.0 / sourceRatio : sourceRatio;
->>>>>>> private/main
     double targetRatio;
     bool expanding = false;
 
     switch (m_aspectMode)
     {
         case AspectRatioMode::Fill:
-<<<<<<< HEAD
-            targetRatio = (double)m_currentFrame.width() / m_currentFrame.height();
-=======
             targetRatio = m_displayAspectRatio > 0.0
                 ? orientedRatio
                 : (double)m_currentFrame.width() / m_currentFrame.height();
->>>>>>> private/main
             expanding = true;
             break;
         case AspectRatioMode::Ratio_16_9:
@@ -172,13 +133,9 @@ void VideoWidget::paintEvent(QPaintEvent* event)
             break;
         case AspectRatioMode::Fit:
         default:
-<<<<<<< HEAD
-            targetRatio = (double)m_currentFrame.width() / m_currentFrame.height();
-=======
             targetRatio = m_displayAspectRatio > 0.0
                 ? orientedRatio
                 : (double)m_currentFrame.width() / m_currentFrame.height();
->>>>>>> private/main
             break;
     }
 
@@ -212,9 +169,6 @@ void VideoWidget::paintEvent(QPaintEvent* event)
         painter.setClipRect(rect());
     }
 
-<<<<<<< HEAD
-    painter.drawImage(targetRect, m_currentFrame);
-=======
     QRect drawRect = targetRect;
     if (quarterTurn)
     {
@@ -231,7 +185,6 @@ void VideoWidget::paintEvent(QPaintEvent* event)
     painter.translate(-center);
     painter.drawImage(drawRect, m_currentFrame);
     painter.restore();
->>>>>>> private/main
 }
 
 }

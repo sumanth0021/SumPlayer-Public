@@ -93,11 +93,7 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
     app.setStyle(QStyleFactory::create("Fusion"));
     QApplication::setApplicationName("SumPlayer");
-<<<<<<< HEAD
-    QApplication::setApplicationVersion("1.0.o");
-=======
     QApplication::setApplicationVersion(SUMPLAYER_VERSION);
->>>>>>> private/main
     QApplication::setOrganizationName("SumPlayer");
 
  

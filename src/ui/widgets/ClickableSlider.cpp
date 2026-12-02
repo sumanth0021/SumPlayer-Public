@@ -1,10 +1,7 @@
 #include "ui/widgets/ClickableSlider.h"
 #include <QMouseEvent>
-<<<<<<< HEAD
-=======
 #include <QLinearGradient>
 #include <QPainter>
->>>>>>> private/main
 #include <QStyle>
 #include <QStyleOptionSlider>
 
@@ -12,9 +9,6 @@ namespace SumPlayer
 {
     ClickableSlider::ClickableSlider(Qt::Orientation orientation, QWidget* parent)
         : QSlider(orientation, parent)
-<<<<<<< HEAD
-    {}
-=======
         , m_trackColor(255, 255, 255, 48)
         , m_watchedColor("#ff375f")
         , m_thumbColor(Qt::white)
@@ -108,7 +102,6 @@ namespace SumPlayer
                                 m_thumbSize * 0.16, m_thumbSize * 0.16);
         }
     }
->>>>>>> private/main
 
     void ClickableSlider::mousePressEvent(QMouseEvent* event)
     {
@@ -116,15 +109,6 @@ namespace SumPlayer
         {
             QStyleOptionSlider opt;
             initStyleOption(&opt);
-<<<<<<< HEAD
-            QRect handleRect = style()->subControlRect(
-                QStyle::CC_Slider, &opt, QStyle::SC_SliderHandle, this);
-
-            if (!handleRect.contains(event->pos()))
-            {
-                int newValue = QStyle::sliderValueFromPosition(
-                    minimum(), maximum(), event->pos().x(), width());
-=======
             const QRect groove = style()->subControlRect(
                 QStyle::CC_Slider, &opt, QStyle::SC_SliderGroove, this);
             const int handleLength = m_thumbSize;
@@ -139,16 +123,12 @@ namespace SumPlayer
                 int newValue = QStyle::sliderValueFromPosition(
                     minimum(), maximum(), sliderPos - sliderMin,
                     sliderMax - sliderMin, opt.upsideDown);
->>>>>>> private/main
                 setValue(newValue);
                 emit sliderMoved(newValue);
             }
         }
         QSlider::mousePressEvent(event);
     }
-<<<<<<< HEAD
-}
-=======
 
     void ClickableSlider::enterEvent(QEnterEvent* event)
     {
@@ -164,4 +144,3 @@ namespace SumPlayer
         QSlider::leaveEvent(event);
     }
 }
->>>>>>> private/main

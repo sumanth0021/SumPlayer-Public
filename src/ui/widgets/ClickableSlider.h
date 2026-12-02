@@ -1,8 +1,5 @@
 #pragma once
-<<<<<<< HEAD
-=======
 #include <QColor>
->>>>>>> private/main
 #include <QSlider>
 
 namespace SumPlayer
@@ -12,13 +9,6 @@ namespace SumPlayer
         Q_OBJECT
     public:
         explicit ClickableSlider(Qt::Orientation orientation, QWidget* parent = nullptr);
-<<<<<<< HEAD
-
-    protected:
-        void mousePressEvent(QMouseEvent* event) override;
-    };
-}
-=======
         void setProgressAppearance(const QColor& track, const QColor& watched,
                                    const QColor& thumb, int thickness,
                                    int hoverThickness, int thumbSize,
@@ -41,4 +31,3 @@ namespace SumPlayer
         bool m_hovered = false;
     };
 }
->>>>>>> private/main

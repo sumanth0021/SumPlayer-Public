@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-skip-forward"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
-=======
 <svg opacity="0.86" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#CAC7C7" d="M3.762 7.22v9.57c0 1.96 2.13 3.19 3.83 2.21l8.3-4.79c1.7-.98 1.7-3.43 0-4.41l-8.3-4.79c-1.7-.98-3.83.25-3.83 2.21Z"/><path fill="#CAC7C7" d="M20.238 18.93a.75.75 0 0 1-.75-.75V5.82a.75.75 0 0 1 1.5 0v12.36a.75.75 0 0 1-.75.75Z"/></svg>
->>>>>>> private/main

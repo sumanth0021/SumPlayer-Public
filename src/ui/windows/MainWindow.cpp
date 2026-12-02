@@ -2,12 +2,9 @@
 
 #include "core/app/AppSettings.h"
 #include "core/app/IconPath.h"
-<<<<<<< HEAD
-=======
 #include "core/app/PlayerTheme.h"
 #include "core/app/ThemeManager.h"
 #include "core/app/UIWidgetFactory.h"
->>>>>>> private/main
 #include "core/audio/AudioOutput.h"
 #include "core/media/MediaProbe.h"
 #include "core/playback/PlaybackEngine.h"
@@ -16,14 +13,6 @@
 #include "ui/screens/HomeScreen.h"
 #include "ui/screens/PlaylistDetailScreen.h"
 #include "ui/screens/SettingsScreen.h"
-<<<<<<< HEAD
-#include "ui/widgets/ClickableSlider.h"
-#include "ui/widgets/VideoWidget.h"
-
-#include <QAction>
-#include <QFileDialog>
-#include <QFileInfo>
-=======
 #include "ui/MediaFileDialogFilter.h"
 #include "ui/widgets/ClickableSlider.h"
 #include "ui/widgets/PlayerMenu.h"
@@ -37,28 +26,11 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QGraphicsOpacityEffect>
->>>>>>> private/main
 #include <QHBoxLayout>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QMenu>
 #include <QMessageBox>
-<<<<<<< HEAD
-#include <QPushButton>
-#include <QRect>
-#include <QScreen>
-#include <QSlider>
-#include <QStackedLayout>
-#include <QStackedWidget>
-#include <QStyleFactory>
-#include <QString>
-#include <QTimer>
-#include <QVBoxLayout>
-#include <QWidget>
-
-#include <chrono>
-#include <iostream>
-=======
 #include <QPainter>
 #include <QPainterPath>
 #include <QPaintEvent>
@@ -95,13 +67,10 @@
 #include <algorithm>
 #include <iostream>
 #include <utility>
->>>>>>> private/main
 
 namespace SumPlayer
 {
 
-<<<<<<< HEAD
-=======
 class GlassMenu final : public QMenu
 {
 public:
@@ -383,7 +352,6 @@ static void showPlayerPopup(QMenu& menu, QPushButton* anchor)
     menu.exec(position);
 }
 
->>>>>>> private/main
 MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent)
     , m_metadataLabel(nullptr)
@@ -398,12 +366,9 @@ MainWindow::MainWindow(QWidget* parent)
     setMinimumSize(640, 360);
     setStyleSheet("QMainWindow { background-color: #111111; }");
     setWindowIcon(QIcon(QDir(QCoreApplication::applicationDirPath()).filePath("assets/icon.ico")));
-<<<<<<< HEAD
-=======
 #ifdef Q_OS_WIN
     applyBlackNativeCaptionBar(this);
 #endif
->>>>>>> private/main
 
     static const QString kMenuStyle =
     "QMenu {"
@@ -474,19 +439,12 @@ MainWindow::MainWindow(QWidget* parent)
 
     m_appSettings = new AppSettings();
 
-<<<<<<< HEAD
-    m_settingsScreen = new SettingsScreen(m_appSettings, this);
-    m_stack->addWidget(m_settingsScreen);
-
-    connect(m_settingsScreen, &SettingsScreen::backRequested, this, &MainWindow::navigateBack);
-=======
     m_themeManager = new ThemeManager();
     m_settingsScreen = new SettingsScreen(m_appSettings, m_themeManager, this);
     m_stack->addWidget(m_settingsScreen);
 
     connect(m_settingsScreen, &SettingsScreen::backRequested, this, &MainWindow::navigateBack);
     connect(m_settingsScreen, &SettingsScreen::themeSelected, this, &MainWindow::applyTheme);
->>>>>>> private/main
 
     connect(m_settingsScreen, &SettingsScreen::subtitleFontScaleChanged, this, [this](double scale)
     {
@@ -499,10 +457,7 @@ MainWindow::MainWindow(QWidget* parent)
     connect(m_playlistDetailScreen, &PlaylistDetailScreen::playlistsChanged, this, [this]()
     {
         PlaylistStore::save(*m_playlistManager);
-<<<<<<< HEAD
-=======
         m_homeScreen->refreshPlaylists();
->>>>>>> private/main
     });
     connect(m_playlistDetailScreen, &PlaylistDetailScreen::backRequested,
             this, &MainWindow::navigateBack);
@@ -521,10 +476,6 @@ MainWindow::MainWindow(QWidget* parent)
     m_controlsOverlay = new QWidget(m_playerScreen);
     m_controlsOverlay->setAttribute(Qt::WA_NoSystemBackground);
     m_controlsOverlay->setStyleSheet("background: transparent;");
-<<<<<<< HEAD
-
-    QVBoxLayout* overlayLayout = new QVBoxLayout(m_controlsOverlay);
-=======
     m_controlsOverlayOpacity = new QGraphicsOpacityEffect(m_controlsOverlay);
     m_controlsOverlayOpacity->setOpacity(1.0);
     m_controlsOverlay->setGraphicsEffect(m_controlsOverlayOpacity);
@@ -542,34 +493,22 @@ MainWindow::MainWindow(QWidget* parent)
 
     QVBoxLayout* overlayLayout = new QVBoxLayout(m_controlsOverlay);
     m_controlsOverlayLayout = overlayLayout;
->>>>>>> private/main
     overlayLayout->setContentsMargins(0, 0, 0, 0);
     overlayLayout->setSpacing(0);
 
     m_topBar = new QWidget(m_controlsOverlay);
-<<<<<<< HEAD
-    m_topBar->setStyleSheet(
-        "background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
-        " stop:0 rgba(0,0,0,180), stop:1 rgba(0,0,0,0));"
-    );
-=======
     m_topBar->setAttribute(Qt::WA_TranslucentBackground);
     m_topBar->setStyleSheet(
         "background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
         " stop:0 rgba(255,255,255,38), stop:1 rgba(255,255,255,12));"
         "border-bottom: 1px solid rgba(255,255,255,42);");
->>>>>>> private/main
 
     QHBoxLayout* topBarLayout = new QHBoxLayout(m_topBar);
     topBarLayout->setContentsMargins(25, 20, 25, 40);
 
     m_backButton = new QPushButton(m_topBar);
     m_backButton->setIcon(QIcon(iconPath("back.svg")));
-<<<<<<< HEAD
-    m_backButton->setIconSize(QSize(22, 22));
-=======
     m_backButton->setIconSize(QSize(20, 20));
->>>>>>> private/main
     m_backButton->setFixedSize(36, 36);
     m_backButton->setStyleSheet(
         "QPushButton { background: transparent; border: none; }"
@@ -577,9 +516,6 @@ MainWindow::MainWindow(QWidget* parent)
     );
 
     m_titleLabel = new QLabel("File Title", m_topBar);
-<<<<<<< HEAD
-    m_titleLabel->setStyleSheet("color:rgba(255, 255, 255, 0.51); font-size: 36px; font-weight: bold; background: transparent;");
-=======
     m_titleLabel->setStyleSheet(
         "color: white; font-size: 28px; font-weight: 650;"
         "background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
@@ -594,7 +530,6 @@ MainWindow::MainWindow(QWidget* parent)
         "color: white; background: rgba(0,0,0,150); border-radius: 10px;"
         "padding: 5px 10px; font-size: 12px; font-weight: 600;");
     m_qualityBadgeLabel->setVisible(false);
->>>>>>> private/main
 
     QVBoxLayout* topTextColumn = new QVBoxLayout();
     topTextColumn->addWidget(m_backButton, 0, Qt::AlignLeft);
@@ -617,38 +552,8 @@ MainWindow::MainWindow(QWidget* parent)
     m_progressSlider->setStyle(QStyleFactory::create("Fusion"));
     m_progressSlider->setRange(0, 1000);
     m_progressSlider->setValue(0);
-<<<<<<< HEAD
-    m_progressSlider->setStyleSheet(
-        "QSlider { background: transparent; }"
-        "QSlider::groove:horizontal {"
-        "  height: 4px;"
-        "  background: rgba(255, 255, 255, 0.51);"
-        "  border: none;"
-        "  border-radius: 2px;"
-        "}"
-        "QSlider::handle:horizontal {"
-        "  width: 10px;"
-        "  height: 10px;"
-        "  margin: -3px 0;"
-        "  background: #e6e6e6;"
-        "  border: none;"
-        "  border-radius: 5px;"
-        "}"
-        "QSlider::sub-page:horizontal {"
-        "  background: rgba(255, 255, 255, 0.51);"
-        "  border: none;"
-        "  border-radius: 2px;"
-        "}"
-        "QSlider::add-page:horizontal {"
-        "  background: rgba(255, 255, 255, 0.51);"
-        "  border: none;"
-        "  border-radius: 2px;"
-        "}"
-    );
-=======
     m_progressSlider->setProgressAppearance(
         QColor(255, 255, 255, 18), QColor("#ff375f"), QColor("#ffffff"), 5, 7, 14);
->>>>>>> private/main
 
     m_currentTimeLabel = new QLabel("0:00:00", m_bottomBar);
     m_currentTimeLabel->setStyleSheet("color: #cccccc; font-size: 12px; background: transparent;");
@@ -663,11 +568,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     m_playPauseButton = new QPushButton(m_bottomBar);
     m_playPauseButton->setIcon(QIcon(iconPath("pause.svg")));
-<<<<<<< HEAD
-    m_playPauseButton->setIconSize(QSize(18, 18));
-=======
     m_playPauseButton->setIconSize(QSize(20, 20));
->>>>>>> private/main
     m_playPauseButton->setFixedSize(36, 36);
     m_playPauseButton->setStyleSheet(
         "QPushButton { background: transparent; border: none; }"
@@ -677,11 +578,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     m_previousButton = new QPushButton(m_bottomBar);
     m_previousButton->setIcon(QIcon(iconPath("skip-back.svg")));
-<<<<<<< HEAD
-    m_previousButton->setIconSize(QSize(18, 18));
-=======
     m_previousButton->setIconSize(QSize(20, 20));
->>>>>>> private/main
     m_previousButton->setFixedSize(36, 36);
     m_previousButton->setEnabled(false);
     m_previousButton->setStyleSheet(
@@ -692,11 +589,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     m_nextButton = new QPushButton(m_bottomBar);
     m_nextButton->setIcon(QIcon(iconPath("skip-forward.svg")));
-<<<<<<< HEAD
-    m_nextButton->setIconSize(QSize(18, 18));
-=======
     m_nextButton->setIconSize(QSize(20, 20));
->>>>>>> private/main
     m_nextButton->setFixedSize(36, 36);
     m_nextButton->setEnabled(false);
     m_nextButton->setStyleSheet(
@@ -706,12 +599,7 @@ MainWindow::MainWindow(QWidget* parent)
     );
 
     m_volumeIconButton = new QPushButton(m_bottomBar);
-<<<<<<< HEAD
-    m_volumeIconButton->setIcon(QIcon(iconPath(m_appSettings->getDefaultVolume() > 0 ? "volume.svg" : "volume-mute.svg")));
-    m_volumeIconButton->setIconSize(QSize(18, 18));
-=======
     updateVolumeIcon(m_appSettings->getDefaultVolume());
->>>>>>> private/main
     m_volumeIconButton->setFixedSize(36, 36);
     m_volumeIconButton->setStyleSheet(
         "QPushButton { background: transparent; border: none; }"
@@ -719,45 +607,6 @@ MainWindow::MainWindow(QWidget* parent)
     );
     connect(m_volumeIconButton, &QPushButton::clicked, this, &MainWindow::onVolumeIconClicked);
 
-<<<<<<< HEAD
-    m_volumeSlider = new QSlider(Qt::Horizontal, m_bottomBar);
-    m_volumeSlider->setFixedWidth(100);
-    m_volumeSlider->setRange(0, 400);
-    m_volumeSlider->setValue(m_appSettings->getDefaultVolume());
-    m_volumeSlider->setStyleSheet(
-        "QSlider {"
-        "  background: transparent;"
-        "}"
-        "QSlider::groove:horizontal {"
-        "  height: 4px;"
-        "  background: #444444;"
-        "  border: none;"
-        "  border-radius: 2px;"
-        "}"
-        "QSlider::handle:horizontal {"
-        "  width: 12px;"
-        "  height: 12px;"
-        "  margin: -4px 0;"
-        "  background: #ffffff;"
-        "  border: none;"
-        "  border-radius: 6px;"
-        "}"
-        "QSlider::sub-page:horizontal {"
-        "  background: #6a6a6a;"
-        "  border: none;"
-        "  border-radius: 2px;"
-        "}"
-        "QSlider::add-page:horizontal {"
-        "  background: #444444;"
-        "  border: none;"
-        "  border-radius: 2px;"
-        "}"
-    );
-
-    m_subtitleTrackButton = new QPushButton(m_bottomBar);
-    m_subtitleTrackButton->setIcon(QIcon(iconPath("subtitles.svg")));
-    m_subtitleTrackButton->setIconSize(QSize(18, 18));
-=======
     m_volumeSlider = new ClickableSlider(Qt::Horizontal, m_bottomBar);
     m_volumeSlider->setFixedWidth(100);
     m_volumeSlider->setRange(0, 400);
@@ -769,7 +618,6 @@ MainWindow::MainWindow(QWidget* parent)
     m_subtitleTrackButton = new QPushButton(m_bottomBar);
     m_subtitleTrackButton->setIcon(QIcon(iconPath("subtitles.svg")));
     m_subtitleTrackButton->setIconSize(QSize(20, 20));
->>>>>>> private/main
     m_subtitleTrackButton->setFixedSize(36, 36);
     m_subtitleTrackButton->setStyleSheet(
         "QPushButton { background: transparent; border: none; }"
@@ -778,11 +626,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     m_audioTrackButton = new QPushButton(m_bottomBar);
     m_audioTrackButton->setIcon(QIcon(iconPath("audio.svg")));
-<<<<<<< HEAD
-    m_audioTrackButton->setIconSize(QSize(18, 18));
-=======
     m_audioTrackButton->setIconSize(QSize(20, 20));
->>>>>>> private/main
     m_audioTrackButton->setFixedSize(36, 36);
     m_audioTrackButton->setStyleSheet(
         "QPushButton { background: transparent; border: none; }"
@@ -791,11 +635,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     m_loopButton = new QPushButton(m_bottomBar);
     m_loopButton->setIcon(QIcon(iconPath("loop.svg")));
-<<<<<<< HEAD
-    m_loopButton->setIconSize(QSize(18, 18));
-=======
     m_loopButton->setIconSize(QSize(20, 20));
->>>>>>> private/main
     m_loopButton->setFixedSize(36, 36);
     m_loopButton->setCheckable(true);
     m_loopButton->setStyleSheet(
@@ -806,11 +646,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     m_aspectRatioButton = new QPushButton(m_bottomBar);
     m_aspectRatioButton->setIcon(QIcon(iconPath("aspect-ratio.svg")));
-<<<<<<< HEAD
-    m_aspectRatioButton->setIconSize(QSize(18, 18));
-=======
     m_aspectRatioButton->setIconSize(QSize(20, 20));
->>>>>>> private/main
     m_aspectRatioButton->setFixedSize(36, 36);
     m_aspectRatioButton->setStyleSheet(
         "QPushButton { background: transparent; border: none; }"
@@ -819,11 +655,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     m_fullscreenButton = new QPushButton(m_bottomBar);
     m_fullscreenButton->setIcon(QIcon(iconPath("fullscreen.svg")));
-<<<<<<< HEAD
-    m_fullscreenButton->setIconSize(QSize(18, 18));
-=======
     m_fullscreenButton->setIconSize(QSize(20, 20));
->>>>>>> private/main
     m_fullscreenButton->setFixedSize(36, 36);
     m_fullscreenButton->setStyleSheet(
         "QPushButton { background: transparent; border: none; }"
@@ -848,14 +680,6 @@ MainWindow::MainWindow(QWidget* parent)
     bottomBarLayout->addLayout(progressRow);
     bottomBarLayout->addLayout(controlsRow);
 
-<<<<<<< HEAD
-    QWidget* middleSpacer = new QWidget(m_controlsOverlay);
-    middleSpacer->setAttribute(Qt::WA_TransparentForMouseEvents);
-    middleSpacer->setStyleSheet("background: transparent;");
-
-    overlayLayout->addWidget(m_topBar);
-    overlayLayout->addWidget(middleSpacer, 1);
-=======
     // Kept as a member so a declarative theme can hide it instead of
     // deleting it (see rebuildPlayerControls).
     m_middleSpacer = new QWidget(m_controlsOverlay);
@@ -864,16 +688,12 @@ MainWindow::MainWindow(QWidget* parent)
 
     overlayLayout->addWidget(m_topBar);
     overlayLayout->addWidget(m_middleSpacer, 1);
->>>>>>> private/main
     overlayLayout->addWidget(m_bottomBar);
 
     stackedLayout->addWidget(m_controlsOverlay);
     m_controlsOverlay->raise();
 
-<<<<<<< HEAD
-=======
 
->>>>>>> private/main
     m_playerScreen->setMouseTracking(true);
     m_videoWidget->setMouseTracking(true);
     m_controlsOverlay->setMouseTracking(true);
@@ -897,12 +717,6 @@ MainWindow::MainWindow(QWidget* parent)
     m_hideControlsTimer->setSingleShot(true);
     connect(m_hideControlsTimer, &QTimer::timeout, this, &MainWindow::hideControlsOverlay);
 
-<<<<<<< HEAD
-    m_renderTimer = new QTimer(this);
-    m_renderTimer->setInterval(1);
-    m_progressTimer = new QTimer(this);
-    m_progressTimer->setInterval(250);
-=======
     m_pausedTitleTimer = new QTimer(this);
     m_pausedTitleTimer->setSingleShot(true);
     m_pausedTitleTimer->setInterval(15000);
@@ -919,7 +733,6 @@ MainWindow::MainWindow(QWidget* parent)
     // VLC's seek slider throttles drag seeks; 180 ms remains responsive
     // while giving this single-decoder engine time to recover each target.
     m_liveScrubTimer->setInterval(180);
->>>>>>> private/main
 
     connect(m_homeScreen, &HomeScreen::settingsRequested, this, [this]()
     {
@@ -931,11 +744,8 @@ MainWindow::MainWindow(QWidget* parent)
     
     connect(m_progressTimer, &QTimer::timeout,
             this,             &MainWindow::onProgressUpdateTick);
-<<<<<<< HEAD
-=======
     connect(m_liveScrubTimer, &QTimer::timeout,
             this, &MainWindow::onLiveScrubTick);
->>>>>>> private/main
 
     connect(m_playPauseButton, &QPushButton::clicked,
             this,       &MainWindow::onPlayPauseClicked);
@@ -952,112 +762,6 @@ MainWindow::MainWindow(QWidget* parent)
     connect(m_backButton, &QPushButton::clicked,
         this,          &MainWindow::onBackClicked);
 
-<<<<<<< HEAD
-    connect(m_audioTrackButton, &QPushButton::clicked, this, [this]()
-    {
-        auto tracks = m_engine->getAudioTracks();
-        if (tracks.empty()) return;
-
-        QMenu menu(this);
-        menu.setStyleSheet(kMenuStyle);
-
-        int current = m_engine->getCurrentAudioStreamIndex();
-
-        for (const auto& t : tracks)
-        {
-            QString label = QString("Track %1 (%2, %3)")
-                .arg(t.streamIndex)
-                .arg(QString::fromStdString(t.language))
-                .arg(QString::fromStdString(t.codecName));
-
-            QAction* action = menu.addAction(label);
-            action->setCheckable(true);
-            action->setChecked(t.streamIndex == current);
-
-            connect(action, &QAction::triggered, this, [this, t]()
-            {
-                onAudioTrackSelected(t.streamIndex);
-            });
-        }
-        menu.exec(m_audioTrackButton->mapToGlobal(QPoint(0, -menu.sizeHint().height())));
-    });
-
-    connect(m_subtitleTrackButton, &QPushButton::clicked, this, [this]()
-    {
-        auto tracks = m_engine->getSubtitleTracks();
-
-        QMenu menu(this);
-        menu.setStyleSheet(kMenuStyle);
-
-        int current = m_engine->getCurrentSubtitleStreamIndex();
-
-        QAction* offAction = menu.addAction("Off");
-        offAction->setCheckable(true);
-        offAction->setChecked(current < 0);
-        connect(offAction, &QAction::triggered, this, [this]()
-        {
-            onSubtitleTrackSelected(-1);
-        });
-
-        menu.addSeparator();
-
-        for (const auto& t : tracks)
-        {
-            QString label = QString("Track %1 (%2, %3)")
-                .arg(t.streamIndex)
-                .arg(QString::fromStdString(t.language))
-                .arg(QString::fromStdString(t.codecName));
-
-            QAction* action = menu.addAction(label);
-            action->setCheckable(true);
-            action->setChecked(t.streamIndex == current);
-
-            connect(action, &QAction::triggered, this, [this, t]()
-            {
-                onSubtitleTrackSelected(t.streamIndex);
-            });
-        }
-
-        menu.addSeparator();
-        QAction* loadFileAction = menu.addAction("Load Subtitle File...");
-        connect(loadFileAction, &QAction::triggered, this, &MainWindow::onLoadSubtitleFileClicked);
-
-        menu.exec(m_subtitleTrackButton->mapToGlobal(QPoint(0, -menu.sizeHint().height())));
-    });
-
-    connect(m_aspectRatioButton, &QPushButton::clicked, this, [this]()
-    {
-        QMenu menu(this);
-        menu.setStyleSheet(kMenuStyle);
-
-        struct Option { QString label; AspectRatioMode mode; };
-        Option options[] = {
-            { "Fit (Default)", AspectRatioMode::Fit },
-            { "Fill", AspectRatioMode::Fill },
-            { "16:9", AspectRatioMode::Ratio_16_9 },
-            { "4:3", AspectRatioMode::Ratio_4_3 },
-            { "1:1", AspectRatioMode::Ratio_1_1 },
-            { "2.35:1 (Cinemascope)", AspectRatioMode::Ratio_2_35_1 }
-        };
-
-        AspectRatioMode current = m_videoWidget->getAspectRatioMode();
-
-        for (const auto& opt : options)
-        {
-            QAction* action = menu.addAction(opt.label);
-            action->setCheckable(true);
-            action->setChecked(opt.mode == current);
-
-            AspectRatioMode mode = opt.mode;
-            connect(action, &QAction::triggered, this, [this, mode]()
-            {
-                m_videoWidget->setAspectRatioMode(mode);
-            });
-        }
-
-        menu.exec(m_aspectRatioButton->mapToGlobal(QPoint(0, -menu.sizeHint().height())));
-    });
-=======
     connect(m_audioTrackButton, &QPushButton::clicked,
             this, &MainWindow::openAudioMenu);
 
@@ -1066,7 +770,6 @@ MainWindow::MainWindow(QWidget* parent)
 
     connect(m_aspectRatioButton, &QPushButton::clicked,
             this, &MainWindow::openAspectRatioMenu);
->>>>>>> private/main
 
     connect(m_loopButton, &QPushButton::toggled, this, [this](bool checked)
     {
@@ -1100,8 +803,6 @@ MainWindow::MainWindow(QWidget* parent)
 
     m_audioOutput = new AudioOutput(this);
 
-<<<<<<< HEAD
-=======
     // Snapshot the built-in widgets. A declarative theme overwrites the
     // m_xxx control pointers (see bindRoles), so restoreLegacyControls()
     // uses this to point them back at the built-in widgets later.
@@ -1175,7 +876,6 @@ MainWindow::MainWindow(QWidget* parent)
         }
     }
 
->>>>>>> private/main
 }
 
 MainWindow::~MainWindow()
@@ -1184,11 +884,6 @@ MainWindow::~MainWindow()
     PlaylistStore::save(*m_playlistManager);
     delete m_engine;
     delete m_playlistManager;
-<<<<<<< HEAD
-    delete m_appSettings;
-}
-
-=======
     delete m_themeManager;
     delete m_appSettings;
 }
@@ -1613,7 +1308,6 @@ void MainWindow::openAspectRatioMenu()
     showControlsMenu(menu, m_aspectRatioButton);
 }
 
->>>>>>> private/main
 void MainWindow::navigateTo(QWidget* screen)
 {
     QWidget* current = m_stack->currentWidget();
@@ -1621,11 +1315,8 @@ void MainWindow::navigateTo(QWidget* screen)
         m_navigationHistory.push_back(current);
     }
     m_stack->setCurrentWidget(screen);
-<<<<<<< HEAD
-=======
     if (screen == m_playerScreen)
         updateVideoOutputSize();
->>>>>>> private/main
 }
 
 void MainWindow::navigateBack(){
@@ -1647,8 +1338,6 @@ void MainWindow::onBackClicked(){
 
 void MainWindow::stopPlayback()
 {
-<<<<<<< HEAD
-=======
     savePlaybackPosition();
     m_seekFeedbackTimer.invalidate();
     m_keyboardSeekTotal = 0;
@@ -1661,18 +1350,10 @@ void MainWindow::stopPlayback()
     m_liveScrubTimer->stop();
     m_userIsSeeking = false;
     m_lastLiveScrubValue = -1;
->>>>>>> private/main
     m_renderTimer->stop();
     m_progressTimer->stop();
     m_audioOutput->stop();
     m_engine->stop();
-<<<<<<< HEAD
-    m_frameCount = 0;
-}
-
-void MainWindow::onVolumeChanged(int value)
-{
-=======
     m_currentMediaPath.clear();
     m_lastSubtitleStreamIndex = -1;
     m_lastExternalSubtitlePath.clear();
@@ -1766,7 +1447,6 @@ void MainWindow::startVideoTitleFade()
 void MainWindow::onVolumeChanged(int value)
 {
     m_currentVolumeValue = value;
->>>>>>> private/main
     const float breakpoint = 0.8f;
     const float maxVolume  = 4.0f;
 
@@ -1787,19 +1467,6 @@ void MainWindow::onVolumeChanged(int value)
     m_volumeSlider->setTickPosition(QSlider::TicksBelow);
     m_volumeSlider->setTickInterval(400);
 
-<<<<<<< HEAD
-    m_volumeIconButton->setIcon(QIcon(iconPath(m_appSettings->getDefaultVolume() > 0 ? "volume.svg" : "volume-mute.svg")));
-
-    if (value > 0)
-    {
-        m_lastNonZeroVolume = value;
-        m_volumeIconButton->setIcon(QIcon(iconPath("volume.svg")));
-    }
-    else
-    {
-        m_volumeIconButton->setIcon(QIcon(iconPath("volume-mute.svg")));
-    }
-=======
     if (value > 0)
     {
         m_lastNonZeroVolume = value;
@@ -1959,7 +1626,6 @@ void MainWindow::transitionPlayPauseIcon(const QString& iconName)
     sequence->addAnimation(shrink);
     sequence->addAnimation(expand);
     sequence->start(QAbstractAnimation::DeleteWhenStopped);
->>>>>>> private/main
 }
 
 void MainWindow::onVolumeIconClicked()
@@ -1975,8 +1641,6 @@ void MainWindow::onVolumeIconClicked()
     }
 }
 
-<<<<<<< HEAD
-=======
 // Shared "start a session" path for single files and playlist items.
 // Callers stop the previous session first (stopPlayback()).
 bool MainWindow::beginPlayback(const QString& filePath, const QString& title)
@@ -2033,7 +1697,6 @@ bool MainWindow::beginPlayback(const QString& filePath, const QString& title)
     return true;
 }
 
->>>>>>> private/main
 void MainWindow::onOpenFileClicked()
 {
     stopPlayback(); 
@@ -2042,58 +1705,12 @@ void MainWindow::onOpenFileClicked()
         this,
         "Open Media File",
         QString(),
-<<<<<<< HEAD
-        "Media Files (*.mp4 *.mkv *.avi *.mov *.mp3 *.flac *.wav)"
-        ";;All Files (*.*)"
-=======
         mediaFileDialogFilter()
->>>>>>> private/main
     );
 
     if (filePath.isEmpty())
         return;
 
-<<<<<<< HEAD
-    std::string path = filePath.toStdString();
-
-    if (!m_engine->open(path))
-    {
-        m_metadataLabel->setText("Failed to open file.");
-        return;
-    }
-
-    m_engine->setSubtitleFontScale(m_appSettings->getSubtitleFontScale());
-
-    m_currentPlaylistIndex = -1;
-    m_currentItemIndex = -1;
-    m_nextButton->setEnabled(false);
-    m_previousButton->setEnabled(false);
-
-    navigateTo(m_playerScreen);
-
-    m_engine->setVideoFrameCallback(
-        [this](const uint8_t* data, int w, int h, int ls)
-        {
-            m_videoWidget->displayFrame(data, w, h, ls);
-        }
-    );
-
-    updateMetadataDisplay(filePath);
-    m_titleLabel->setText(QFileInfo(filePath).fileName());
-
-    m_audioOutput->start(
-        44100, 2,
-        m_engine->getAudioQueue(),
-        m_engine->getAVSync()
-    );
-
-    m_engine->play();
-    m_frameCount = 0;
-    m_renderTimer->start();
-    m_progressTimer->start();
-    m_playPauseButton->setEnabled(true);
-    m_playPauseButton->setIcon(QIcon(iconPath("pause.svg")));
-=======
     if (!beginPlayback(filePath, QFileInfo(filePath).fileName()))
         return;
 
@@ -2102,7 +1719,6 @@ void MainWindow::onOpenFileClicked()
     if (m_nextButton) m_nextButton->setEnabled(false);
     if (m_previousButton) m_previousButton->setEnabled(false);
 
->>>>>>> private/main
     std::cout << "[MainWindow] Playback started." << std::endl;
 }
 
@@ -2129,43 +1745,6 @@ void MainWindow::playFromPlaylist(int playlistIndex, int itemIndex)
     m_currentPlaylistIndex = playlistIndex;
     m_currentItemIndex = itemIndex;
 
-<<<<<<< HEAD
-    QString filepath = QString::fromStdString(item->filepath);
-
-    stopPlayback();
-    std::string path = filepath.toStdString();
-
-    if (!m_engine->open(path))
-    {
-        m_metadataLabel->setText("Failed to open the file.");
-        return;
-    }
-
-    m_engine->setSubtitleFontScale(m_appSettings->getSubtitleFontScale());
-
-    navigateTo(m_playerScreen);
-
-    m_engine->setVideoFrameCallback(
-        [this](const uint8_t* data, int w, int h, int ls)
-        {
-            m_videoWidget->displayFrame(data, w, h, ls);
-        }
-    );
-
-    updateMetadataDisplay(filepath);
-    m_titleLabel->setText(QFileInfo(filepath).fileName());
-
-    m_audioOutput->start(44100, 2, m_engine->getAudioQueue(), m_engine->getAVSync());
-    m_engine->play();
-    m_frameCount = 0;
-    m_renderTimer->start();
-    m_progressTimer->start();
-    m_playPauseButton->setEnabled(true);
-    m_playPauseButton->setIcon(QIcon(iconPath("pause.svg")));
-
-    m_nextButton->setEnabled(pl->getItem(itemIndex + 1) != nullptr);
-    m_previousButton->setEnabled(itemIndex > 0);
-=======
     stopPlayback();
 
     if (!beginPlayback(QString::fromStdString(item->filepath),
@@ -2174,7 +1753,6 @@ void MainWindow::playFromPlaylist(int playlistIndex, int itemIndex)
 
     if (m_nextButton) m_nextButton->setEnabled(pl->getItem(itemIndex + 1) != nullptr);
     if (m_previousButton) m_previousButton->setEnabled(itemIndex > 0);
->>>>>>> private/main
 }
 
 void MainWindow::onNextClicked()
@@ -2190,12 +1768,6 @@ void MainWindow::onPreviousClicked()
     playFromPlaylist(m_currentPlaylistIndex, m_currentItemIndex - 1);
 }
 
-<<<<<<< HEAD
-void MainWindow::showControlsOverlay()
-{
-    m_controlsOverlay->show();
-    m_hideControlsTimer->start();
-=======
 void MainWindow::showControlsOverlay(bool restartHideTimer)
 {
     if (!m_controlsOverlay || !m_controlsOverlayOpacity || !m_controlsOverlayFade)
@@ -2251,16 +1823,10 @@ void MainWindow::setPlaybackCursorHidden(bool hidden)
         QApplication::restoreOverrideCursor();
         m_playbackCursorHidden = false;
     }
->>>>>>> private/main
 }
 
 void MainWindow::hideControlsOverlay()
 {
-<<<<<<< HEAD
-    if (m_stack->currentWidget() == m_playerScreen && m_engine->isPlaying() && !m_engine->isPaused())
-    {
-        m_controlsOverlay->hide();
-=======
     if (m_controlsMenuOpen) return;
     if (m_stack->currentWidget() == m_playerScreen &&
         (m_engine->isPlaying() || m_engine->isPaused()) &&
@@ -2274,7 +1840,6 @@ void MainWindow::hideControlsOverlay()
         m_controlsOverlayFade->setStartValue(m_controlsOverlayOpacity->opacity());
         m_controlsOverlayFade->setEndValue(0.0);
         m_controlsOverlayFade->start();
->>>>>>> private/main
     }
 }
 
@@ -2295,8 +1860,6 @@ void MainWindow::onLoadSubtitleFileClicked()
 
 bool MainWindow::eventFilter(QObject* watched, QEvent* event)
 {
-<<<<<<< HEAD
-=======
     if (event->type() == QEvent::KeyPress &&
         m_stack->currentWidget() == m_playerScreen &&
         handleKeyboardShortcut(static_cast<QKeyEvent*>(event)))
@@ -2310,19 +1873,10 @@ bool MainWindow::eventFilter(QObject* watched, QEvent* event)
         updateFeedbackPosition();
     }
 
->>>>>>> private/main
     if (event->type() == QEvent::MouseMove)
     {
         if (m_stack->currentWidget() == m_playerScreen)
         {
-<<<<<<< HEAD
-            showControlsOverlay();
-        }
-    }
-    return QMainWindow::eventFilter(watched, event);
-}
-
-=======
             hidePausedTitleOverlay();
             if (m_engine->isPaused())
                 m_pausedTitleTimer->start();
@@ -2362,7 +1916,6 @@ void MainWindow::updateVideoOutputSize()
     m_engine->setVideoOutputSize(targetWidth, targetHeight);
 }
 
->>>>>>> private/main
 void MainWindow::onAudioTrackSelected(int streamIndex)
 {
     std::cout << "[Timing] Audio switch requested at "
@@ -2372,11 +1925,6 @@ void MainWindow::onAudioTrackSelected(int streamIndex)
 
 void MainWindow::onSubtitleTrackSelected(int streamIndex)
 {
-<<<<<<< HEAD
-    m_engine->requestSubtitleTrackChange(streamIndex);
-}
-
-=======
     const std::string externalPath = m_engine->getExternalSubtitleFilePath();
     if (!externalPath.empty())
         m_lastExternalSubtitlePath = QString::fromStdString(externalPath);
@@ -2537,7 +2085,6 @@ void MainWindow::cycleAspectRatio()
     m_videoWidget->setAspectRatioMode(modes[nextPosition]);
 }
 
->>>>>>> private/main
 void MainWindow::onHomeOpenFileRequested()
 {
     onOpenFileClicked();  
@@ -2554,37 +2101,24 @@ void MainWindow::onPlayPauseClicked()
     {
         m_engine->resume();
         m_audioOutput->resume();
-<<<<<<< HEAD
-        m_playPauseButton->setIcon(QIcon(iconPath("pause.svg")));
-=======
         m_pausedTitleTimer->stop();
         hidePausedTitleOverlay();
         transitionPlayPauseIcon("pause.svg");
         showPlaybackFeedback(true);
->>>>>>> private/main
         std::cout<<"[MainWindow] resumed."<<std::endl;
     }
     else
     {
         m_engine->pause();
         m_audioOutput->pause();
-<<<<<<< HEAD
-        m_playPauseButton->setIcon(QIcon(iconPath("play.svg")));
-=======
         m_hideControlsTimer->stop();
         m_pausedTitleTimer->start();
         transitionPlayPauseIcon("play.svg");
         showPlaybackFeedback(false);
->>>>>>> private/main
         std::cout<<"[MainWindow] paused. " <<std::endl;
     }
 }
 
-<<<<<<< HEAD
-void MainWindow::onSeekSliderPressed()
-{
-    m_userIsSeeking = true;
-=======
 void MainWindow::updateFeedbackPosition()
 {
     if (!m_videoWidget || !m_playerScreen || !m_playbackFeedbackLabel) return;
@@ -2734,25 +2268,10 @@ void MainWindow::onSeekSliderPressed()
     m_userIsSeeking = true;
     m_lastLiveScrubValue = -1;
     m_liveScrubTimer->start();
->>>>>>> private/main
 }
 
 void MainWindow::onSeekSliderReleased()
 {
-<<<<<<< HEAD
-    if(!m_engine->isOpen()) { m_userIsSeeking = false; return; }
-    
-    int sliderValue = m_progressSlider->value();
-    double fraction = sliderValue / 1000.0;
-    double duration = m_engine->getDuration();
-    double target = fraction * duration;
-
-    m_engine->requestSeek(target);
-
-    m_userIsSeeking = false;
-
-    std::cout << "[MainWindow] Seek slider released. Target sec "<< target << "s" <<std::endl;
-=======
     m_liveScrubTimer->stop();
     if(!m_engine->isOpen())
     {
@@ -2795,99 +2314,10 @@ void MainWindow::onLiveScrubTick()
     const double fraction = qBound(0.0,
         double(sliderValue - m_progressSlider->minimum()) / range, 1.0);
     m_engine->requestSeek(fraction * duration);
->>>>>>> private/main
 }
 
 void MainWindow::keyPressEvent(QKeyEvent* event)
 {
-<<<<<<< HEAD
-    if(event->key() == Qt::Key_S && m_engine->isOpen())
-    {
-        double mid = m_engine->getDuration() / 2.0;
-        m_engine->requestSeek(mid);
-        std::cout<<"[MainWindow] seek to middle: " <<mid<<std::endl;
-    }
-
-    if(event->key() == Qt::Key_Space && m_engine->isOpen())
-    {
-        onPlayPauseClicked();
-
-    }
-    if(event->key() == Qt::Key_P && m_engine->isOpen())
-    {
-        onPlayPauseClicked();
-
-    }
-    if(event->key() == Qt::Key_Right && m_engine->isOpen())
-    {
-        double forward = m_engine->getPosition() + 10.0;
-        if(forward > m_engine->getDuration()) forward = m_engine->getDuration();
-        m_engine->requestSeek(forward);
-        std::cout<<"[MainWindow] seek forward 10s to: " <<forward<<std::endl;
-    }
-
-    if(event->key() == Qt::Key_Left && m_engine->isOpen())
-    {
-        double backward = m_engine->getPosition() - 10.0;
-        if(backward < 0.0) backward = 0.0;
-        m_engine->requestSeek(backward);
-        std::cout<<"[MainWindow] seek backward 10s to: " <<backward<<std::endl;
-    }
-
-    if(event->key() == Qt::Key_L && m_engine->isOpen())
-    {
-        double forward = m_engine->getPosition() + 10.0;
-        if(forward > m_engine->getDuration()) forward = m_engine->getDuration();
-        m_engine->requestSeek(forward);
-        std::cout<<"[MainWindow] seek forward 10s to: " <<forward<<std::endl;
-    }
-
-    if(event->key() == Qt::Key_K && m_engine->isOpen())
-    {
-        double backward = m_engine->getPosition() - 10.0;
-        if(backward < 0.0) backward = 0.0;
-        m_engine->requestSeek(backward);
-        std::cout<<"[MainWindow] seek backward 10s to: " <<backward<<std::endl;
-    }
-
-
-    if(m_engine->isOpen() && (event->key() >= Qt::Key_0 && event->key() <= Qt::Key_5))
-        {
-            auto tracks = m_engine->getAudioTracks();
-            int requestedPosition = event->key() - Qt::Key_0;
-
-            if (requestedPosition >= (int)tracks.size())
-            {
-                std::cout << "[MainWindow] No audio track at position "
-                        << requestedPosition << " (only " << tracks.size()
-                        << " available)." << std::endl;
-            }
-            else
-            {
-                int streamIndex = tracks[requestedPosition].streamIndex;
-                std::cout << "[MainWindow] Switching to audio track " << requestedPosition
-                        << " (stream index " << streamIndex << ", "
-                        << tracks[requestedPosition].language << ", "
-                        << tracks[requestedPosition].codecName << ")" << std::endl;
-
-                m_engine->requestAudioTrackChange(streamIndex);
-            }
-        }
-    
-    if(event->key() == Qt::Key_T && m_engine->isOpen())
-    {
-        auto subs = m_engine->getSubtitleTracks();
-        std::cout << "[MainWindow] Subtitle tracks found: " << subs.size() << std::endl;
-        for (const auto& s : subs)
-        {
-            std::cout << "  - stream " << s.streamIndex << ", lang: " << s.language
-                    << ", codec: " << s.codecName << std::endl;
-        }
-    }
-
-    QMainWindow::keyPressEvent(event);
-
-=======
     if (!handleKeyboardShortcut(event))
         QMainWindow::keyPressEvent(event);
 }
@@ -3034,7 +2464,6 @@ bool MainWindow::handleKeyboardShortcut(QKeyEvent* event)
 
     event->accept();
     return true;
->>>>>>> private/main
 }
 
 void MainWindow::onRenderFrame()
@@ -3043,11 +2472,8 @@ void MainWindow::onRenderFrame()
 
     if (m_frameCount > 120 && !m_engine->isPlaying())
     {
-<<<<<<< HEAD
-=======
         savePlaybackPosition(true);
         m_currentMediaPath.clear();
->>>>>>> private/main
         stopPlayback();
         m_metadataLabel->setText("Playback complete.");
         return;
@@ -3059,8 +2485,6 @@ void MainWindow::onRenderFrame()
 void MainWindow::onProgressUpdateTick()
 {
     if(!m_engine->isOpen()) return;
-<<<<<<< HEAD
-=======
 
     const qint64 now = QDateTime::currentMSecsSinceEpoch();
     if (!m_userIsSeeking && m_appSettings->resumePlayback() &&
@@ -3099,7 +2523,6 @@ void MainWindow::onProgressUpdateTick()
         m_qualityBadgeLabel->setVisible(false);
     }
 
->>>>>>> private/main
     if(m_userIsSeeking) return;
 
     double position = m_engine->getPosition();
@@ -3133,10 +2556,6 @@ void MainWindow::onProgressUpdateTick()
 
 void MainWindow::mouseDoubleClickEvent(QMouseEvent* event)
 {
-<<<<<<< HEAD
-    toggleFullscreen();
-    event->accept();
-=======
     if (m_stack && m_stack->currentWidget() == m_playerScreen)
     {
         toggleFullscreen();
@@ -3144,7 +2563,6 @@ void MainWindow::mouseDoubleClickEvent(QMouseEvent* event)
         return;
     }
     QMainWindow::mouseDoubleClickEvent(event);
->>>>>>> private/main
 }
 
 void MainWindow::toggleFullscreen()
@@ -3155,12 +2573,9 @@ void MainWindow::toggleFullscreen()
         show();
         showNormal();
         setGeometry(m_normalGeometry);
-<<<<<<< HEAD
-=======
 #ifdef Q_OS_WIN
         applyBlackNativeCaptionBar(this);
 #endif
->>>>>>> private/main
         m_isFullscreen = false;
     }
     else

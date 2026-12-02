@@ -1,39 +1,27 @@
 #pragma once
 
 #include <QMainWindow>
-<<<<<<< HEAD
-#include <QRect>
-#include <QString>
-=======
 #include <QPointer>
 #include <QRect>
 #include <QString>
 #include <QMap>
 #include <QElapsedTimer>
->>>>>>> private/main
 
 #include <vector>
 
 class QLabel;
 class QKeyEvent;
 class QMouseEvent;
-<<<<<<< HEAD
-=======
 class QMenu;
 class QGraphicsOpacityEffect;
 class QPropertyAnimation;
->>>>>>> private/main
 class QPushButton;
 class QSlider;
 class QStackedWidget;
 class QTimer;
-<<<<<<< HEAD
-class QWidget;
-=======
 class QVariantAnimation;
 class QWidget;
 class QVBoxLayout;
->>>>>>> private/main
 
 namespace SumPlayer
 {
@@ -47,11 +35,8 @@ class PlaylistDetailScreen;
 class PlaylistManager;
 class SettingsScreen;
 class VideoWidget;
-<<<<<<< HEAD
-=======
 class ThemeManager;
 struct PlayerTheme;
->>>>>>> private/main
 
 class MainWindow : public QMainWindow
 {
@@ -60,12 +45,9 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget* parent = nullptr);
     ~MainWindow();
-<<<<<<< HEAD
-=======
 
     void applyTheme(const QString& themeId);
 
->>>>>>> private/main
 private slots:
     void onOpenFileClicked();
     void onRenderFrame();
@@ -74,22 +56,13 @@ private slots:
     void onProgressUpdateTick();
     void onSeekSliderPressed();
     void onSeekSliderReleased();
-<<<<<<< HEAD
-    
-=======
     void onLiveScrubTick();
->>>>>>> private/main
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;
     void mouseDoubleClickEvent(QMouseEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> private/main
 private:
     void updateMetadataDisplay(const QString& filepath);
     void stopPlayback();
@@ -101,8 +74,6 @@ private:
     void onBackClicked();
     void onAudioTrackSelected(int streamIndex);
     void onSubtitleTrackSelected(int streamIndex);
-<<<<<<< HEAD
-=======
     void cycleAudioTrack();
     void cycleSubtitleTrack(bool reverse);
     void toggleSubtitles();
@@ -113,37 +84,10 @@ private:
     void updateFeedbackPosition();
     void showPausedTitleOverlay();
     void hidePausedTitleOverlay();
->>>>>>> private/main
     void onLoadSubtitleFileClicked();
     void playFromPlaylist(int playlistIndex, int itemIndex);
     void onNextClicked();
     void onPreviousClicked();
-<<<<<<< HEAD
-    
-    void showControlsOverlay();
-    void hideControlsOverlay();
-    void toggleFullscreen();
-
-    void onVolumeIconClicked();
-    QPushButton* m_volumeIconButton;
-    int m_lastNonZeroVolume = 200;
-    QPushButton* m_fullscreenButton;
-
-
-    int m_currentPlaylistIndex = -1;
-    int m_currentItemIndex = -1;
-
-    
-
-    QTimer* m_hideControlsTimer;
-    QPushButton* m_nextButton;
-    QPushButton* m_previousButton;
-    QPushButton* m_aspectRatioButton;
-    QPushButton* m_loopButton;
-    QPushButton* m_audioTrackButton;
-    QPushButton* m_subtitleTrackButton;
-    QPushButton*  m_playPauseButton;
-=======
     bool beginPlayback(const QString& filePath, const QString& title);
     void savePlaybackPosition(bool completed = false);
 
@@ -195,52 +139,24 @@ private:
     QPushButton* m_audioTrackButton = nullptr;
     QPushButton* m_subtitleTrackButton = nullptr;
     QPushButton* m_playPauseButton = nullptr;
->>>>>>> private/main
     QStackedWidget* m_stack;
     HomeScreen*   m_homeScreen;
     QWidget*   m_playerScreen;
     QLabel*         m_metadataLabel;
-<<<<<<< HEAD
-    QSlider*      m_volumeSlider;
-    ClickableSlider* m_progressSlider;
-=======
     QSlider*      m_volumeSlider = nullptr;
     ClickableSlider* m_progressSlider = nullptr;
->>>>>>> private/main
     QTimer*  m_progressTimer;
     VideoWidget*    m_videoWidget;
     PlaybackEngine* m_engine;
     PlaylistDetailScreen* m_playlistDetailScreen;
     std::vector<QWidget*> m_navigationHistory;
-<<<<<<< HEAD
-    QPushButton* m_backButton;
-=======
     QPushButton* m_backButton = nullptr;
->>>>>>> private/main
     PlaylistManager* m_playlistManager;
     AudioOutput*    m_audioOutput;
     QTimer*         m_renderTimer;
     AppSettings* m_appSettings;
     SettingsScreen* m_settingsScreen;
     int             m_frameCount;
-<<<<<<< HEAD
-    bool m_userIsSeeking;
-
-    bool m_isFullscreen = false;
-
-    QRect m_normalGeometry;
-    
-
-    QLabel* m_titleLabel;
-    QLabel* m_currentTimeLabel;
-    QLabel* m_totalTimeLabel;
-    QWidget* m_topBar;
-    QWidget* m_bottomBar;
-    QWidget* m_controlsOverlay;
-    QString m_lastUpdatedFilename;
-
-
-=======
     bool m_userIsSeeking = false;
     QTimer* m_liveScrubTimer = nullptr;
     int m_lastLiveScrubValue = -1;
@@ -313,7 +229,6 @@ private:
     QWidget* m_middleSpacer = nullptr;
 
     ThemeManager* m_themeManager = nullptr;
->>>>>>> private/main
 };
 
 }

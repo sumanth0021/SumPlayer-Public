@@ -22,22 +22,6 @@ struct SwsContext;
 struct SwrContext;
 struct AVBufferRef;
 
-<<<<<<< HEAD
-struct AudioTrackInfo
-    {
-        int streamIndex;
-        std::string language;
-        std::string codecName;
-    };
-
-struct SubtitleTrackInfo{
-    int streamIndex;
-    std::string language;
-    std::string codecName;
-};
-
-=======
->>>>>>> private/main
 struct BitmapSubtitle
 {
     std::vector<uint8_t> rgba;
@@ -57,14 +41,6 @@ extern "C" {
 namespace SumPlayer
 {
 
-<<<<<<< HEAD
-   
-class PlaybackEngine
-{
-public:
-    using VideoFrameCallback = std::function<void(
-        const uint8_t*, int, int, int)>;
-=======
 struct AudioTrackInfo
 {
     int streamIndex;
@@ -95,7 +71,6 @@ public:
 
     using VideoFrameCallback = std::function<void(
         std::vector<uint8_t>&&, int, int, int, double, double)>;
->>>>>>> private/main
 
     PlaybackEngine();
     ~PlaybackEngine();
@@ -113,10 +88,6 @@ public:
 
     void setVideoFrameCallback(VideoFrameCallback callback);
     void renderNextFrame();
-<<<<<<< HEAD
-    void requestSeek(double targetSeconds);
-    void setSubtitleFontScale(double scale);
-=======
     void setVideoOutputSize(int width, int height);
     void requestSeek(double targetSeconds);
     void setSubtitleFontScale(double scale);
@@ -127,7 +98,6 @@ public:
     // Positive values move subtitles upwards as a fraction of the picture height.
     void setSubtitleVerticalOffset(double fraction);
     double getSubtitleVerticalOffset() const;
->>>>>>> private/main
 
     std::vector<AudioTrackInfo> getAudioTracks() const;
     std::vector<SubtitleTrackInfo> getSubtitleTracks() const;
@@ -137,10 +107,7 @@ public:
     void requestSubtitleTrackChange(int streamIndex);
     int getCurrentSubtitleStreamIndex() const;
     void requestLoadSubtitleFile(const std::string& filepath);
-<<<<<<< HEAD
-=======
     std::string getExternalSubtitleFilePath() const;
->>>>>>> private/main
 
     enum class ErrorSeverity { Info, Warning, Error };
     using ErrorCallback = std::function<void(ErrorSeverity severity, const std::string& message)>;
@@ -157,21 +124,15 @@ public:
     int    getWidth()     const;
     int    getHeight()    const;
     double getFrameRate() const;
-<<<<<<< HEAD
-=======
     VideoDecodeMode getVideoDecodeMode() const;
     uint64_t getDecodedVideoFrameCount() const;
     uint64_t getRenderedVideoFrameCount() const;
     int getQueuedVideoFrameCount() const;
->>>>>>> private/main
 
 private:
     void decodeLoop();
     bool openVideoCodec();
-<<<<<<< HEAD
-=======
     bool fallbackVideoDecoderToSoftware();
->>>>>>> private/main
     bool openAudioCodec();
     void decodeVideoPacket(AVPacket* packet);
     void decodeAudioPacket(AVPacket* packet);
@@ -204,10 +165,6 @@ private:
     AVCodecContext*  m_audioCodecCtx;
     AVFrame*         m_videoFrame;
     AVFrame*         m_audioFrame;
-<<<<<<< HEAD
-    AVFrame*         m_videoFrameRGB;
-=======
->>>>>>> private/main
     SwsContext*      m_swsCtx;
     SwrContext*      m_swrCtx;
     AVFrame*  m_swFrame;
@@ -222,15 +179,10 @@ private:
     ASS_Library*  m_assLibrary;
     ASS_Renderer* m_assRenderer;
     ASS_Track*    m_assTrack;
-<<<<<<< HEAD
-
-    int              m_subtitleStreamIndex;
-=======
     std::string   m_externalSubtitleFilePath;
 
     int              m_subtitleStreamIndex;
     int              m_plainTextSubtitleReadOrder;
->>>>>>> private/main
     AVCodecContext*  m_subtitleCodecCtx;
     std::deque<BitmapSubtitle> m_bitmapSubtitles;
 
@@ -238,15 +190,6 @@ private:
     int    m_audioStreamIndex;
     int    m_width;
     int    m_height;
-<<<<<<< HEAD
-    double m_frameRate;
-    double m_duration;
-    int    m_sampleRate;
-    int    m_channels;
-    bool m_hwDecodeActive;
-
-    uint8_t* m_rgbBuffer;
-=======
     std::atomic<int> m_videoOutputWidth;
     std::atomic<int> m_videoOutputHeight;
     int m_assFrameWidth;
@@ -262,7 +205,6 @@ private:
     std::atomic<uint64_t> m_decodedVideoFrameCount;
     std::atomic<uint64_t> m_renderedVideoFrameCount;
     std::atomic<int64_t> m_lastDecodedVideoFrameMs;
->>>>>>> private/main
 
     FrameQueue<VideoFrame> m_videoQueue;
     FrameQueue<AudioFrame> m_audioQueue;
@@ -272,35 +214,25 @@ private:
     std::atomic<bool> m_running;
     std::atomic<bool> m_isOpen;
     std::atomic<bool> m_paused;
-<<<<<<< HEAD
-    std::mutex m_subtitleMutex;
-=======
     mutable std::mutex m_subtitleMutex;
->>>>>>> private/main
     std::atomic<bool> m_loopEnabled;
     
     
     std::atomic<bool> m_seekRequested;
     std::atomic<double> m_seekTarget;
-<<<<<<< HEAD
-=======
     std::atomic<bool> m_videoClockResetRequested{false};
     // A live slider may request another target while this seek is still
     // decoding its first A/V frames. Hold the newest target until recovery.
     std::atomic<bool> m_seekRecoveryActive{false};
     std::atomic<bool> m_seekVideoReady{false};
     std::atomic<bool> m_seekAudioReady{false};
->>>>>>> private/main
     std::atomic<bool> m_audioTrackChangeRequest;
     std::atomic<int> m_audioTrackChangeTarget;
     std::atomic<bool> m_subtitleTrackChangeRequest;
     std::atomic<int>  m_subtitleTrackChangeTarget;
-<<<<<<< HEAD
-=======
     std::atomic<double> m_subtitleFontScale{1.0};
     std::atomic<double> m_subtitleDelaySeconds{0.0};
     std::atomic<double> m_subtitleVerticalOffset{0.0};
->>>>>>> private/main
 
 
     VideoFrameCallback m_videoFrameCallback;
