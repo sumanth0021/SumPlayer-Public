@@ -14,7 +14,7 @@
 #include <QTimer>
 
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     HomeScreen::HomeScreen(PlaylistManager* playlistManager, QWidget* parent)
         : QWidget(parent)

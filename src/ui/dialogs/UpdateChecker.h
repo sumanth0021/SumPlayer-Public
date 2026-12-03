@@ -2,7 +2,7 @@
 #include <QNetworkAccessManager>
 
 class QWidget;
-namespace SumPlayer
+namespace SameknPlayer
 {
     class UpdateChecker final : public QObject
     {

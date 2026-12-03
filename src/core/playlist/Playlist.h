@@ -5,7 +5,7 @@
 #include "core/playlist/PlaylistItem.h"
 #include "core/media/ThumbnailGenerator.h"
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class Playlist
     {

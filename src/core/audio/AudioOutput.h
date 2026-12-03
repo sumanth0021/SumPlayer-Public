@@ -11,7 +11,7 @@
 #include <atomic>
 #include <memory>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
     class AudioOutput : public QObject

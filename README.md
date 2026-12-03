@@ -1,6 +1,6 @@
-# SUM PLAYER
+# Samekn Player
 
-SUM PLAYER is a Windows x64 desktop media player built with Qt 6, FFmpeg, and libass. To install it, download `SumPlayerSetup.exe` from the public release and run the installer. [Download SUM PLAYER](https://github.com/sumanth0021/SumPlayer-Public/releases/latest)
+Samekn Player is a Windows x64 desktop media player built with Qt 6, FFmpeg, and libass. To install it, download `SameknPlayerSetup.exe` from the public release and run the installer. [Download Samekn Player](https://github.com/Samekn/SameknPlayer/releases/latest)
 
 ## Playback and settings
 
@@ -12,7 +12,7 @@ SUM PLAYER is a Windows x64 desktop media player built with Qt 6, FFmpeg, and li
 
 ## Checking for updates
 
-SUM PLAYER checks for a newer stable release at startup. Under **Settings → General**, use **Check for updates** to check immediately or turn off **Automatically check for updates**. Both checks use the same [GitHub API endpoint](https://api.github.com/repos/sumanth0021/SumPlayer-Public/releases/latest).
+Samekn Player checks for a newer stable release at startup. Under **Settings → General**, use **Check for updates** to check immediately or turn off **Automatically check for updates**. Both checks use the same [GitHub API endpoint](https://api.github.com/repos/Samekn/SameknPlayer/releases/latest).
 
 When a newer version is available, the dialog shows the installed version, latest version, and release notes. Choose **Later** to keep playing or **Update now** to download the installer. You can cancel the download. Before opening Windows Setup, the player verifies that Windows trusts both executables and that their signing certificates match. After Windows starts the installer, the player closes so setup can replace its files.
 
@@ -39,16 +39,16 @@ If your installed version predates the updater, install the first updater-enable
 
 ## Building and publishing a Windows update
 
-1. Set [VERSION](VERSION) to the release number, for example `2.0.0`. CMake and Inno Setup both read this file. The version must be higher than the installed version for the update prompt to appear.
+1. Set [VERSION](VERSION) to the release number, for example `2.0.1`. CMake and Inno Setup both read this file. The version must be higher than the installed version for the update prompt to appear.
 2. Build with an x64 MSVC toolchain and CMake 3.20 or newer. The default dependency folder is `third_party/` in the repository root. Place the Qt 6 MSVC kit (Widgets, Multimedia, and Network) in `third_party/qt/`, the FFmpeg shared development package in `third_party/ffmpeg/`, and the vcpkg installation containing libass in `third_party/vcpkg/installed/x64-windows/`. For existing installations elsewhere, pass `-DCMAKE_PREFIX_PATH=...`, `-DFFMPEG_DIR=...`, or `-DVCPKG_DIR=...` when configuring. From the repository root, with CMake and the matching Qt deployment tool on your path, run
 
    ```powershell
-   cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-   cmake --build build --config Release
-   windeployqt --release build/Release/SumPlayer.exe
+   cmake -S . -B build-x64 -G "Visual Studio 17 2022" -A x64
+   cmake --build build-x64 --config Release
+   windeployqt --release build-x64/Release/SameknPlayer.exe
    ```
 
-3. Stage the x64 Visual C++ redistributable as `build/Release/vc_redist.x64.exe`. Confirm the release directory contains the Qt platform plugin, `Qt6Network.dll`, and `tls/qschannelbackend.dll` alongside the deployed media libraries and assets.
-4. Authenticode-sign and timestamp `build/Release/SumPlayer.exe`. Compile [installer/SumPlayer.iss](installer/SumPlayer.iss) with Inno Setup 6, then sign and timestamp `installer/output/SumPlayerSetup.exe` with the same trusted code-signing certificate.
+3. Stage the x64 Visual C++ redistributable as `build-x64/Release/vc_redist.x64.exe`. Confirm the release directory contains the Qt platform plugin, `Qt6Network.dll`, and `tls/qschannelbackend.dll` alongside the deployed media libraries and assets.
+4. Authenticode-sign and timestamp `build-x64/Release/SameknPlayer.exe`. Compile [installer/SameknPlayer.iss](installer/SameknPlayer.iss) with Inno Setup 6, then sign and timestamp `installer/output/SameknPlayerSetup.exe` with the same trusted code-signing certificate.
 5. Test on Windows with an earlier signed player. Check the version and release notes, cancel a download, and then complete an upgrade. Relaunch and confirm settings and playlists are still present.
-6. In the public repository, draft a release with the matching tag (for example, `v2.0.0`), enter the release notes, and attach the signed installer with the exact filename `SumPlayerSetup.exe`. Publish it as the latest stable release. [GitHub Releases](https://github.com/sumanth0021/SumPlayer-Public/releases)
+6. In the public repository, draft a release with the matching tag (for example, `v2.0.1`), enter the release notes, and attach the signed installer with the exact filename `SameknPlayerSetup.exe`. Publish it as the latest stable release. [GitHub Releases](https://github.com/Samekn/SameknPlayer/releases)

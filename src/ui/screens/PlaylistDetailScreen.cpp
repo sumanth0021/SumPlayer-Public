@@ -16,7 +16,7 @@
 #include <QFileInfo>
 #include <QTimer>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     PlaylistDetailScreen::PlaylistDetailScreen(PlaylistManager* playlistManager, QWidget* parent)
         : QWidget(parent)

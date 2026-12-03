@@ -14,7 +14,7 @@
 #include <QIcon>
 #include <QPixmap>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     QWidget* UIWidgetFactory::build(const QJsonObject& node, QWidget* parent, QMap<QString, QWidget*>& roleMap)
     {

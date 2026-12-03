@@ -3,7 +3,7 @@
 #include <string> 
 #include <optional>
 
-namespace SumPlayer {
+namespace SameknPlayer {
 
     class MediaFile
     {

@@ -7,7 +7,7 @@
 #include <vector>
 #include <atomic>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 struct VideoFrame

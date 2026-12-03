@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
-file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" SUMPLAYER_VERSION LIMIT_COUNT 1)
-project(SumPlayer VERSION ${SUMPLAYER_VERSION} LANGUAGES CXX)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" SAMEKNPLAYER_VERSION LIMIT_COUNT 1)
+project(SameknPlayer VERSION ${SAMEKNPLAYER_VERSION} LANGUAGES CXX)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS VERSION)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -21,7 +21,7 @@ set(LIBASS_INCLUDE_DIR "${VCPKG_DIR}/include")
 set(LIBASS_LIB_DIR "${VCPKG_DIR}/lib")
 set(LIBASS_BIN_DIR "${VCPKG_DIR}/bin")
 
-add_executable(SumPlayer WIN32
+add_executable(SameknPlayer WIN32
     src/main.cpp
     src/core/app/AppSettings.cpp
     src/core/audio/AudioDecoder.cpp
@@ -56,7 +56,7 @@ foreach(FFMPEG_RUNTIME_DLL IN LISTS FFMPEG_RUNTIME_DLLS)
     list(APPEND FFMPEG_RUNTIME_COPY_COMMANDS
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${FFMPEG_RUNTIME_DLL}"
-            "$<TARGET_FILE_DIR:SumPlayer>"
+            "$<TARGET_FILE_DIR:SameknPlayer>"
     )
 endforeach()
 
@@ -66,29 +66,32 @@ foreach(FFMPEG_RUNTIME_DLL IN LISTS FFMPEG_RUNTIME_DLLS)
     list(APPEND FFMPEG_RUNTIME_COPY_COMMANDS
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${FFMPEG_RUNTIME_DLL}"
-            "$<TARGET_FILE_DIR:SumPlayer>"
+            "$<TARGET_FILE_DIR:SameknPlayer>"
     )
 endforeach()
 
-add_custom_command(TARGET SumPlayer POST_BUILD
+add_custom_command(TARGET SameknPlayer POST_BUILD
     ${FFMPEG_RUNTIME_COPY_COMMANDS}
     ${FFMPEG_RUNTIME_COPY_COMMANDS}
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${LIBASS_BIN_DIR}
-        $<TARGET_FILE_DIR:SumPlayer>
+        $<TARGET_FILE_DIR:SameknPlayer>
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/assets
-        $<TARGET_FILE_DIR:SumPlayer>/assets
+        $<TARGET_FILE_DIR:SameknPlayer>/assets
 )
 
-target_include_directories(SumPlayer PRIVATE
+target_include_directories(SameknPlayer PRIVATE
     src
     ${FFMPEG_INCLUDE_DIR}
     ${LIBASS_INCLUDE_DIR}
     )
 
-target_compile_definitions(SumPlayer PRIVATE SUMPLAYER_VERSION="${PROJECT_VERSION}")
-target_link_libraries(SumPlayer PRIVATE 
+target_compile_definitions(SameknPlayer PRIVATE SAMEKNPLAYER_VERSION="${PROJECT_VERSION}"
+    SAMEKN_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
+    SAMEKN_VERSION_MINOR=${PROJECT_VERSION_MINOR}
+    SAMEKN_VERSION_PATCH=${PROJECT_VERSION_PATCH})
+target_link_libraries(SameknPlayer PRIVATE
     Qt6::Network
     wintrust
     shell32
@@ -104,5 +107,5 @@ target_link_libraries(SumPlayer PRIVATE
     ${LIBASS_LIB_DIR}/ass.lib
 )
 
-qt_import_plugins(SumPlayer)
+qt_import_plugins(SameknPlayer)
 

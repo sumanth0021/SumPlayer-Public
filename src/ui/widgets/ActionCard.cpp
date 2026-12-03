@@ -5,7 +5,7 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     ActionCard::ActionCard(const QString& iconFile, const QString& title, const QString& subtitle, QWidget* parent)
         : QFrame(parent)

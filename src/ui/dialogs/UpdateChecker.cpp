@@ -19,8 +19,8 @@
 
 namespace
 {
-    const QString repository = "sumanth0021/SumPlayer-Public";
-    const QString installerName = "SumPlayerSetup.exe";
+    const QString repository = "Samekn/SameknPlayer";
+    const QString installerName = "SameknPlayerSetup.exe";
 
     QByteArray trustedSigner(const std::wstring& path, HANDLE handle = nullptr)
     {
@@ -63,7 +63,7 @@ namespace
             QApplication::applicationFilePath()).toStdWString());
         QString error;
         if (publisher.isEmpty() || trustedSigner(path, lock) != publisher)
-            error = "Windows could not verify that this installer and SUM PLAYER were signed by the same trusted publisher.";
+            error = "Windows could not verify that this installer and Samekn Player were signed by the same trusted publisher.";
         else
         {
             SHELLEXECUTEINFOW launch{};
@@ -83,13 +83,13 @@ namespace
     QNetworkRequest requestFor(const QUrl& url)
     {
         QNetworkRequest request(url);
-        request.setRawHeader("User-Agent", "SumPlayer/" + QApplication::applicationVersion().toLatin1());
+        request.setRawHeader("User-Agent", "SameknPlayer/" + QApplication::applicationVersion().toLatin1());
         request.setTransferTimeout(30000);
         return request;
     }
 }
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     UpdateChecker::UpdateChecker(QWidget* window) : QObject(window), m_window(window) {}
 
@@ -105,7 +105,7 @@ namespace SumPlayer
         connect(reply, &QNetworkReply::finished, this, [this, reply] {
             reply->deleteLater();
             auto finish = [this](const QString& message) {
-                if (m_manual) QMessageBox::information(m_window, "SUM PLAYER updates", message);
+                if (m_manual) QMessageBox::information(m_window, "Samekn Player updates", message);
                 m_busy = false;
             };
             if (reply->error() != QNetworkReply::NoError)
@@ -122,7 +122,7 @@ namespace SumPlayer
                 return finish("GitHub did not return a valid stable release.");
             const QString installed = QApplication::applicationVersion();
             if (latest.normalized() <= QVersionNumber::fromString(installed).normalized())
-                return finish("SUM PLAYER " + installed + " is up to date.");
+                return finish("Samekn Player " + installed + " is up to date.");
 
             const QUrl expected("https://github.com/" + repository + "/releases/download/" + tag + "/" + installerName);
             for (const auto& item : release.value("assets").toArray())
@@ -133,7 +133,7 @@ namespace SumPlayer
                     QUrl(asset.value("browser_download_url").toString()) != expected) continue;
 
                 QMessageBox prompt(m_window);
-                prompt.setWindowTitle("SUM PLAYER");
+                prompt.setWindowTitle("Samekn Player");
                 prompt.setTextFormat(Qt::PlainText);
                 prompt.setStyleSheet("QMessageBox {background:#191919;} QLabel {color:white;} QPushButton {padding:6px 14px;}");
                 prompt.setText("Update available");
@@ -149,13 +149,13 @@ namespace SumPlayer
                 else m_busy = false;
                 return;
             }
-            finish("This release has no SUM PLAYER Windows installer.");
+            finish("This release has no Samekn Player Windows installer.");
         });
     }
 
     void UpdateChecker::download(const QUrl& url, qint64 size)
     {
-        auto* file = new QTemporaryFile(QDir::tempPath() + "/SumPlayerSetup-XXXXXX.exe", this);
+        auto* file = new QTemporaryFile(QDir::tempPath() + "/SameknPlayerSetup-XXXXXX.exe", this);
         if (!file->open())
         {
             file->deleteLater();
@@ -163,8 +163,8 @@ namespace SumPlayer
             m_busy = false;
             return;
         }
-        auto* progress = new QProgressDialog("Downloading SUM PLAYER...", "Cancel", 0, 100, m_window);
-        progress->setWindowTitle("SUM PLAYER update");
+        auto* progress = new QProgressDialog("Downloading Samekn Player...", "Cancel", 0, 100, m_window);
+        progress->setWindowTitle("Samekn Player update");
         progress->setAutoClose(false);
         progress->setAutoReset(false);
         progress->show();
@@ -201,7 +201,7 @@ namespace SumPlayer
                 if (error.isEmpty()) { m_window->close(); return; }
                 QFile::remove(path);
             }
-            QMessageBox::warning(m_window, "SUM PLAYER update", error);
+            QMessageBox::warning(m_window, "Samekn Player update", error);
             m_busy = false;
         });
     }

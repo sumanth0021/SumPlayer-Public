@@ -9,7 +9,7 @@
 #include <QJsonArray>
 #include <iostream>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     std::string PlaylistStore::getStoreFilePath()
     {

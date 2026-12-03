@@ -5,7 +5,7 @@
 #include <QStyle>
 #include <QStyleOptionSlider>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     ClickableSlider::ClickableSlider(Qt::Orientation orientation, QWidget* parent)
         : QSlider(orientation, parent)

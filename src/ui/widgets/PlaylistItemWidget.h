@@ -2,7 +2,7 @@
 #include <QFrame>
 #include <QPixmap>
 
-namespace SumPlayer{
+namespace SameknPlayer{
     class PlaylistItemWidget: public QFrame
     {
         Q_OBJECT

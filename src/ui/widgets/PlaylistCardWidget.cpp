@@ -13,7 +13,7 @@
 #include <QMouseEvent>
 #include <memory>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     static const QString kMenuStyle =
     "QMenu {"

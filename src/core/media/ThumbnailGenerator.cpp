@@ -12,7 +12,7 @@ extern "C"
     #include <libswscale/swscale.h>
 }
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     bool ThumbnailGenerator::generate(const std::string& videoPath,
                                        const std::string& outputPath)

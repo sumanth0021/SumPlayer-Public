@@ -4,7 +4,7 @@
 #include <QJsonObject>
 #include <QString>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     // Builds an arbitrary widget tree from a JSON spec. Any node with a
     // "role" field gets registered in roleMap so MainWindow can find it

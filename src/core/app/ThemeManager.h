@@ -4,7 +4,7 @@
 #include <QJsonObject>
 #include "PlayerTheme.h"
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class ThemeManager
     {

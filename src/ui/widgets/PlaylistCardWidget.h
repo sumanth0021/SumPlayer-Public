@@ -5,7 +5,7 @@
 class QLabel;
 class QToolButton;
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class PlaylistCardWidget:public QFrame
     {

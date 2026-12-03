@@ -1,1 +1,27 @@
 IDI_ICON1 ICON "icon.ico"
+
+#include <winver.h>
+
+1 VERSIONINFO
+ FILEVERSION SAMEKN_VERSION_MAJOR,SAMEKN_VERSION_MINOR,SAMEKN_VERSION_PATCH,0
+ PRODUCTVERSION SAMEKN_VERSION_MAJOR,SAMEKN_VERSION_MINOR,SAMEKN_VERSION_PATCH,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Samekn"
+            VALUE "FileDescription", "Samekn Player"
+            VALUE "FileVersion", SAMEKNPLAYER_VERSION
+            VALUE "OriginalFilename", "SameknPlayer.exe"
+            VALUE "ProductName", "Samekn Player"
+            VALUE "ProductVersion", SAMEKNPLAYER_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

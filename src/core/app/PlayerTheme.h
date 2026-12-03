@@ -2,7 +2,7 @@
 #include <QString>
 #include <QJsonObject>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     // A theme is now just an id/name plus a raw JSON UI tree. No fixed
     // layout enum, no fixed style fields — everything lives in rootNode.

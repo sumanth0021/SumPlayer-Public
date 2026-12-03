@@ -3,7 +3,7 @@
 #include <QMutexLocker>
 #include <cmath>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 namespace

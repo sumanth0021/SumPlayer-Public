@@ -3,7 +3,7 @@
 
 class QLineEdit;
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class CreatePlaylistDialog : public QDialog
     {

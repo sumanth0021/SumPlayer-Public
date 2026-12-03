@@ -1,7 +1,7 @@
 #include "core/media/MediaFile.h"
 #include <iostream>
 
-namespace SumPlayer{
+namespace SameknPlayer{
     MediaFile::MediaFile():
         m_duration(0.0),
         m_isvalid(false),

@@ -38,7 +38,7 @@ extern "C" {
 }
 
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 struct AudioTrackInfo
