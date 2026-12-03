@@ -10,7 +10,7 @@ extern "C"
     #include <libswresample/swresample.h>
 }
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 AudioDecoder::AudioDecoder()

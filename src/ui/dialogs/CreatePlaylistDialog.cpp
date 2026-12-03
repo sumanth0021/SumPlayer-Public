@@ -5,7 +5,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     CreatePlaylistDialog::CreatePlaylistDialog(const QString& titleText,
                                                 const QString& prefillName,

@@ -23,7 +23,7 @@ class QVariantAnimation;
 class QWidget;
 class QVBoxLayout;
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 class AppSettings;

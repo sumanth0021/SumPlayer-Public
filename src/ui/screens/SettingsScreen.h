@@ -7,7 +7,7 @@ class QLabel;
 class QPushButton;
 class QHBoxLayout;
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class AppSettings;
     class ThemeManager;

@@ -1,7 +1,7 @@
 #include "core/playback/PlayerState.h"
 #include <iostream>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     PlayerState::PlayerState():
         m_filename(""),

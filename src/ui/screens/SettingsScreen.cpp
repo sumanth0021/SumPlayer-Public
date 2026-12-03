@@ -24,7 +24,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class ThemeScrollArea final : public QScrollArea
     {
@@ -165,7 +165,7 @@ namespace SumPlayer
 
         QPushButton* loadCustomButton = new QPushButton("+   Import custom theme", this);
         loadCustomButton->setCursor(Qt::PointingHandCursor);
-        loadCustomButton->setToolTip("Choose a JSON theme file to add it to SumPlayer");
+        loadCustomButton->setToolTip("Choose a JSON theme file to add it to Samekn Player");
         loadCustomButton->setMinimumWidth(230);
         loadCustomButton->setFixedHeight(42);
         loadCustomButton->setStyleSheet(
@@ -253,7 +253,7 @@ namespace SumPlayer
         connect(remember, &QCheckBox::toggled, this, [this](bool enabled) { m_settings->setRememberLastVideo(enabled); });
 
         auto* updater = new UpdateChecker(window());
-        auto* automatic = addOption("Automatically check for updates", "Check GitHub when SUM PLAYER starts.", UpdateChecker::automatic());
+        auto* automatic = addOption("Automatically check for updates", "Check GitHub when Samekn Player starts.", UpdateChecker::automatic());
         connect(automatic, &QCheckBox::toggled, updater, &UpdateChecker::setAutomatic);
         auto* check = new QPushButton("Check for updates", generalCard);
         check->setStyleSheet(loadCustomButton->styleSheet());

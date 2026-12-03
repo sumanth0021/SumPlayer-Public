@@ -8,7 +8,7 @@ extern "C"
     #include <libavutil/avutil.h>
 }
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 MediaProbe::MediaProbe()

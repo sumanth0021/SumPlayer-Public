@@ -10,7 +10,7 @@ struct AVPacket;
 struct AVFrame;
 struct SwrContext;
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 class AudioDecoder

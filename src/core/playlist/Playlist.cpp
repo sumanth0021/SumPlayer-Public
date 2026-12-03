@@ -7,7 +7,7 @@
 #include <ctime>
 #include <functional>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
     Playlist::Playlist(const std::string& name):

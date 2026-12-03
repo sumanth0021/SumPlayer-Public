@@ -7,7 +7,7 @@
 #include <memory>
 #include <vector>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 enum class AspectRatioMode

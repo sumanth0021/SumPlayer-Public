@@ -2,7 +2,7 @@
 #include <QColor>
 #include <QSlider>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class ClickableSlider : public QSlider
     {

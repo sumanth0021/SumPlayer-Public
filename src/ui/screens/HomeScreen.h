@@ -4,7 +4,7 @@
 
 class QGridLayout;
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class PlaylistManager;
 

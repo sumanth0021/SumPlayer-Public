@@ -68,7 +68,7 @@
 #include <iostream>
 #include <utility>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 class GlassMenu final : public QMenu
@@ -361,7 +361,7 @@ MainWindow::MainWindow(QWidget* parent)
     , m_renderTimer(nullptr)
     , m_frameCount(0)
 {
-    setWindowTitle("SUM PLAYER");
+    setWindowTitle("Samekn Player");
     resize(1280, 720);
     setMinimumSize(640, 360);
     setStyleSheet("QMainWindow { background-color: #111111; }");
@@ -1536,19 +1536,19 @@ void MainWindow::animateButtonIcon(QPushButton* button, bool pressed)
         return;
 
     const QSize currentSize = button->iconSize();
-    QSize baseSize = button->property("sumPlayerBaseIconSize").toSize();
+    QSize baseSize = button->property("sameknPlayerBaseIconSize").toSize();
     if (!baseSize.isValid())
     {
         baseSize = currentSize;
-        button->setProperty("sumPlayerBaseIconSize", baseSize);
+        button->setProperty("sameknPlayerBaseIconSize", baseSize);
     }
 
     QVariantAnimation* animation = button->findChild<QVariantAnimation*>(
-        "sumPlayerIconPressAnimation");
+        "sameknPlayerIconPressAnimation");
     if (!animation)
     {
         animation = new QVariantAnimation(button);
-        animation->setObjectName("sumPlayerIconPressAnimation");
+        animation->setObjectName("sameknPlayerIconPressAnimation");
         connect(animation, &QVariantAnimation::valueChanged, button,
                 [button](const QVariant& iconSize)
         {
@@ -1582,14 +1582,14 @@ void MainWindow::transitionPlayPauseIcon(const QString& iconName)
     if (!m_playPauseButton) return;
 
     if (auto* running = m_playPauseButton->findChild<QSequentialAnimationGroup*>(
-            "sumPlayerPlayPauseTransition"))
+            "sameknPlayerPlayPauseTransition"))
     {
         running->stop();
         running->deleteLater();
     }
 
     auto* sequence = new QSequentialAnimationGroup(m_playPauseButton);
-    sequence->setObjectName("sumPlayerPlayPauseTransition");
+    sequence->setObjectName("sameknPlayerPlayPauseTransition");
     auto* shrink = new QVariantAnimation(sequence);
     shrink->setDuration(115);
     shrink->setEasingCurve(QEasingCurve::InCubic);
@@ -2594,7 +2594,7 @@ void MainWindow::toggleFullscreen()
 
 void MainWindow::updateMetadataDisplay(const QString& filepath)
 {
-    SumPlayer::MediaProbe probe;
+    SameknPlayer::MediaProbe probe;
     probe.probe(filepath.toStdString());
 
     QString text = QString(

@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 inline QString mediaFileDialogFilter()

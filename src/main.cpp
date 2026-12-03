@@ -1,4 +1,4 @@
-// SUM PLAYER - A native media player built with Qt, FFmpeg, and libass
+// Samekn Player - A native media player built with Qt, FFmpeg, and libass
 // Copyright (C) 2026 Sumanth
 
 // This program is free software: you can redistribute it and/or modify
@@ -30,30 +30,29 @@
 #include <iostream>
 #include <memory>
 
-
 int main(int argc, char *argv[])
 {
 {
-    SumPlayer::PlaylistManager manager;
+    SameknPlayer::PlaylistManager manager;
 
-    SumPlayer::Playlist& favorites = manager.createPlaylist("Favorites");
+    SameknPlayer::Playlist& favorites = manager.createPlaylist("Favorites");
     favorites.addItem("C:/Users/nonu0/Downloads/movie.mp4");
     favorites.addItem("C:/Users/nonu0/Downloads/documentary.mkv");
 
-    SumPlayer::Playlist& music = manager.createPlaylist("Music");
+    SameknPlayer::Playlist& music = manager.createPlaylist("Music");
     music.addItem("C:/Users/nonu0/Downloads/song.mp3");
 
     std::cout << "Playlist count: " << manager.getCount() << std::endl;
 
     for (int i = 0; i < manager.getCount(); i++)
     {
-        SumPlayer::Playlist* pl = manager.getPlaylist(i);
+        SameknPlayer::Playlist* pl = manager.getPlaylist(i);
         std::cout << "Playlist [" << i << "]: " << pl->getName()
                   << " (" << pl->getSize() << " items)" << std::endl;
 
         for (int j = 0; j < pl->getSize(); j++)
         {
-            const SumPlayer::PlaylistItem* item = pl->getItem(j);
+            const SameknPlayer::PlaylistItem* item = pl->getItem(j);
             std::cout << "  - " << item->displayName
                       << "  (" << item->filepath << ")" << std::endl;
         }
@@ -92,12 +91,12 @@ int main(int argc, char *argv[])
 
     QApplication app(argc, argv);
     app.setStyle(QStyleFactory::create("Fusion"));
-    QApplication::setApplicationName("SumPlayer");
-    QApplication::setApplicationVersion(SUMPLAYER_VERSION);
-    QApplication::setOrganizationName("SumPlayer");
+    QApplication::setApplicationName("Samekn Player");
+    QApplication::setApplicationVersion(SAMEKNPLAYER_VERSION);
+    QApplication::setOrganizationName("Samekn");
 
  
-    SumPlayer::MainWindow window;
+    SameknPlayer::MainWindow window;
     window.show();
     return app.exec();
     

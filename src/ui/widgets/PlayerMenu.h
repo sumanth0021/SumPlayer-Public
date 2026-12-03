@@ -5,7 +5,7 @@
 class QMenu;
 class QWidget;
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 // Creates a menu with the same appearance as the player controls.
 QMenu* createPlayerMenu(QWidget* parent, const QString& heading = {});

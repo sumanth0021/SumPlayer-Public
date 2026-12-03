@@ -2,7 +2,7 @@
 #include <memory>
 #include "core/playlist/Playlist.h"
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class PlaylistManager
     {

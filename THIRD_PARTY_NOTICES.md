@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-SUM PLAYER uses the following third-party libraries:
+Samekn Player uses the following third-party libraries:
 
 ## FFmpeg
 https://ffmpeg.org

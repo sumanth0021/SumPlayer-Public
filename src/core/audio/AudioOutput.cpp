@@ -5,7 +5,7 @@
 #include <iostream>
 #include <algorithm>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 AudioOutput::AudioOutput(QObject* parent)

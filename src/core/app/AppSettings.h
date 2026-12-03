@@ -2,7 +2,7 @@
 #include <string>
 #include <QJsonObject>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class AppSettings
     {

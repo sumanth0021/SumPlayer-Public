@@ -3,7 +3,7 @@
 
 class QLabel;
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     class ActionCard : public QFrame
     {

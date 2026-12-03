@@ -8,7 +8,7 @@
 #include <QJsonArray>
 #include <iostream>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 #if 0 // Replaced experimental widget-tree theme loader; retained temporarily as migration reference.
     ThemeManager::ThemeManager()

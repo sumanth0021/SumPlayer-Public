@@ -1,6 +1,6 @@
 #include "core/playlist/PlaylistManager.h"
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     Playlist& PlaylistManager::createPlaylist(const std::string& name)
     {

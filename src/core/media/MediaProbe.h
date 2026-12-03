@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 
-namespace SumPlayer{
+namespace SameknPlayer{
 
     class MediaProbe{
         public:

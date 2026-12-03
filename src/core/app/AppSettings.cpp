@@ -7,7 +7,7 @@
 #include <QSaveFile>
 #include <iostream>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
     AppSettings::AppSettings()
         : m_subtitleFontScale(1.0)

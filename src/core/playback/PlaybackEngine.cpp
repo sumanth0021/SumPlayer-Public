@@ -30,7 +30,7 @@ extern "C"
     typedef struct ass_track ASS_Track;
 }
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 static void initializePlainTextAssTrack(ASS_Track* track)

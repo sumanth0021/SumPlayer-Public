@@ -2,7 +2,7 @@
 
 #include <atomic>
 
-namespace SumPlayer
+namespace SameknPlayer
 {
 
 class AVSync
