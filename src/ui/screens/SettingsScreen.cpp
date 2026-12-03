@@ -252,16 +252,19 @@ namespace SameknPlayer
         auto* remember = addOption("Remember Last Video", "Reopen the last played file on launch.", settings->rememberLastVideo());
         connect(remember, &QCheckBox::toggled, this, [this](bool enabled) { m_settings->setRememberLastVideo(enabled); });
 
-        auto* updater = new UpdateChecker(window());
-        auto* automatic = addOption("Automatically check for updates", "Check GitHub when Samekn Player starts.", UpdateChecker::automatic());
-        connect(automatic, &QCheckBox::toggled, updater, &UpdateChecker::setAutomatic);
-        auto* check = new QPushButton("Check for updates", generalCard);
-        check->setStyleSheet(loadCustomButton->styleSheet());
-        generalLayout->addWidget(check, 0, Qt::AlignLeft);
-        connect(check, &QPushButton::clicked, updater, [updater] { updater->check(true); });
-        QTimer::singleShot(1500, updater, [updater] {
-            if (UpdateChecker::automatic()) updater->check(false);
-        });
+        if (!UpdateChecker::isMSIXPackaged())
+        {
+            auto* updater = new UpdateChecker(window());
+            auto* automatic = addOption("Automatically check for updates", "Check GitHub when Samekn Player starts.", UpdateChecker::automatic());
+            connect(automatic, &QCheckBox::toggled, updater, &UpdateChecker::setAutomatic);
+            auto* check = new QPushButton("Check for updates", generalCard);
+            check->setStyleSheet(loadCustomButton->styleSheet());
+            generalLayout->addWidget(check, 0, Qt::AlignLeft);
+            connect(check, &QPushButton::clicked, updater, [updater] { updater->check(true); });
+            QTimer::singleShot(1500, updater, [updater] {
+                if (UpdateChecker::automatic()) updater->check(false);
+            });
+        }
 
         contentLayout->addWidget(backButton, 0, Qt::AlignLeft);
         contentLayout->addSpacing(14);

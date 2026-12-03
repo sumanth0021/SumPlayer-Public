@@ -13,6 +13,7 @@
 #include <QTemporaryFile>
 #include <QVersionNumber>
 #include <QtCore/qt_windows.h>
+#include <appmodel.h>
 #include <shellapi.h>
 #include <softpub.h>
 #include <wintrust.h>
@@ -93,11 +94,18 @@ namespace SameknPlayer
 {
     UpdateChecker::UpdateChecker(QWidget* window) : QObject(window), m_window(window) {}
 
+    bool UpdateChecker::isMSIXPackaged()
+    {
+        UINT32 length = 0;
+        return GetCurrentPackageFullName(&length, nullptr) == ERROR_INSUFFICIENT_BUFFER;
+    }
+
     bool UpdateChecker::automatic() { return QSettings().value("updates/automatic", true).toBool(); }
     void UpdateChecker::setAutomatic(bool enabled) { QSettings().setValue("updates/automatic", enabled); }
 
     void UpdateChecker::check(bool manual)
     {
+        if (isMSIXPackaged()) return;
         m_manual = manual || (m_busy && m_manual);
         if (m_busy) return;
         m_busy = true;

@@ -8,6 +8,7 @@ namespace SameknPlayer
     {
     public:
         explicit UpdateChecker(QWidget* window);
+        static bool isMSIXPackaged();
         void check(bool manual);
         static bool automatic();
         static void setAutomatic(bool enabled);
